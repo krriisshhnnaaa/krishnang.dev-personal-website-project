@@ -2459,7 +2459,7 @@ after goal : popup : survive more ? (continue game with clock reset) | move to l
 
 
 
-action NOW {
+action DONE {
 
 for game 3 to 5 {
 
@@ -2481,3 +2481,30 @@ only-display : work.jpg
 
 
 }
+
+}
+
+
+
+
+action NOW {
+
+modify files {index.html, reviews.html , dependent files }
+remove files : tempc.html , choicepage.html , tempe.html , tempr.html | reason : not needed anymore
+
+at workspace grid :
+bg (workspace grid only) : white 
+remove : tidal , ember , aura options
+remove : 'connect' "reume" from navbar
+bring radial menu back to main page
+make download resume : hold to download , with percentage appearing in a rectangle as you download
+
+radial menu position : slightly below absolute top right 
+
+
+
+}
+
+
+
+

@@ -1,127 +1,80 @@
 /* ==========================================================================
-   Circular 'Hold to Confirm' Button with SVG Progress Ring
+   Rectangular 'Hold to Download' Button with Percentage Fill
    ========================================================================== */
 
-.hold-btn {
+.hold-rect-btn {
   position: relative;
-  width: 80px;
-  height: 80px;
-  min-width: 80px;
-  min-height: 80px;
-  border-radius: 50%;
-  background: rgba(15, 29, 51, 0.85);
-  border: none !important;
-  box-shadow: 0 8px 24px -4px rgba(3, 7, 18, 0.6), inset 0 1px 0 rgba(234, 204, 182, 0.15);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 196px;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #eef0f5;
+  color: #07080d;
+  border: 1px solid rgba(238, 240, 245, 0.14);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  overflow: hidden;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  outline: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hold-btn:hover {
-  transform: scale(1.06);
-  border: none !important;
-  box-shadow: 0 12px 28px -4px rgba(3, 7, 18, 0.75), 0 0 20px rgba(92, 157, 245, 0.25);
+.hold-rect-btn:hover {
+  background-color: #ffffff;
 }
 
-.hold-btn:active {
-  transform: scale(0.97);
-  border: none !important;
+.hold-rect-btn:active {
+  transform: scale(0.98);
 }
 
-.hold-btn .ring {
+.hold-rect-fill {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background-color: #3b82f6;
   pointer-events: none;
+  z-index: 1;
 }
 
-.hold-btn .track {
-  fill: none;
-  stroke: rgba(166, 189, 223, 0.15);
-  stroke-width: 4;
+.hold-rect-btn.holding {
+  background-color: #1a1e28;
+  color: #eef0f5;
+  border-color: rgba(59, 130, 246, 0.55);
 }
 
-.hold-btn .prog {
-  fill: none;
-  stroke: #5c9df5;
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-dasharray: 207;
-  stroke-dashoffset: 207;            /* empty ring */
-  transition: stroke-dashoffset 0.2s ease-out;
+.hold-rect-btn.done {
+  background-color: #1a1e28;
+  color: #eef0f5;
+  border-color: rgba(76, 195, 138, 0.65);
 }
 
-.hold-btn.holding .prog {
-  stroke-dashoffset: 0;              /* fill over the hold */
-  transition: stroke-dashoffset 0.8s linear;
+.hold-rect-btn.done .hold-rect-fill {
+  background-color: #4cc38a;
 }
 
-.hold-btn.holding {
-  border: none !important;
-  box-shadow: 0 0 25px rgba(92, 157, 245, 0.45);
-}
-
-.hold-btn.done {
-  border: none !important;
-  box-shadow: 0 0 30px rgba(72, 187, 120, 0.6);
-  background: rgba(16, 185, 129, 0.15);
-  animation: holdConfirmFlash 0.5s ease-out;
-}
-
-.hold-btn.done .prog {
-  stroke: #48bb78;
-  stroke-dashoffset: 0;
-  transition: stroke 0.25s ease;
-}
-
-.hold-btn span {
+.hold-rect-content {
   position: relative;
   z-index: 2;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-align: center;
-  color: #f0f4fc;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
-  padding: 0 4px;
-  white-space: nowrap;
-  transition: color 0.2s ease, font-size 0.2s ease;
 }
 
-.hold-btn.done span {
-  color: #48bb78;
-  font-size: 14px;
-}
-
-@keyframes holdConfirmFlash {
-  0% { transform: scale(0.95); }
-  50% { transform: scale(1.12); }
-  100% { transform: scale(1); }
-}
-
-.hold-caption {
+.hold-rect-btn.holding .hold-rect-content,
+.hold-rect-btn.done .hold-rect-content {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  font-weight: 500;
-  color: #a6bddf;
-  margin-top: 8px;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-
-/* Mostly JS-driven: interval swaps each character
-   for a random glyph, then locks left-to-right
-   once a per-character frame threshold is passed. */
-.scramble {
-  font-family: monospace;
-  letter-spacing: 0.02em;
+  font-size: 0.8125rem;
+  color: #ffffff;
 }

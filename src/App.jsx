@@ -4,6 +4,8 @@ import {
   defaultHeroPanels,
   loadSavedPositions
 } from "./Workspace";
+import { RadialMenu } from "./RadialMenu";
+import { HoldToConfirm } from "./HoldToConfirm";
 
 export function App() {
   const [viewMode, setViewMode] = useState("page"); // "page" | "workspace"
@@ -40,7 +42,7 @@ export function App() {
   // If in dedicated workspace dashboard mode, render Workspace component
   if (viewMode === "workspace") {
     return (
-      <div className="plasma-app-root bg-ink-page min-h-screen text-ink-text">
+      <div className="plasma-app-root workspace-light bg-white min-h-screen text-slate-900">
         <Workspace
           panels={defaultHeroPanels}
           viewMode={viewMode}
@@ -75,17 +77,6 @@ export function App() {
             >
               <span>Workspace grid</span>
             </button>
-            <a href="forms/connect.html" className="hidden sm:inline-flex text-sm text-ink-secondary hover:text-ink-text transition-colors duration-150 ease-unslop">
-              Connect
-            </a>
-            <button
-              type="button"
-              onClick={handleDownloadResume}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-ink-raised hover:bg-white/[0.08] text-ink-text border border-white/[0.08] transition-[background-color,border-color,color] duration-150 ease-unslop"
-            >
-              <span>Resume</span>
-              <svg className="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.25V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-            </button>
           </div>
         </div>
       </header>
@@ -113,14 +104,7 @@ export function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={handleDownloadResume}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-ink-text text-ink-deep hover:bg-white active:scale-[0.98] transition-[background-color,transform] duration-150 ease-unslop"
-                >
-                  <span>Download resume</span>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.25V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-                </button>
+                <HoldToConfirm onConfirm={handleDownloadResume} />
                 <a href="forms/connect.html" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-ink-raised hover:bg-white/[0.08] text-ink-text border border-white/[0.08] active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-unslop">
                   <span>Contact me</span>
                   <svg className="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" /></svg>
@@ -314,6 +298,8 @@ export function App() {
           </div>
         </div>
       </footer>
+
+      <RadialMenu />
     </>
   );
 }

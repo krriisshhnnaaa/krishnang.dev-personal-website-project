@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users — krishnang.dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../logo.jpg">
+    <link rel="stylesheet" href="../CSS/unslop-base.css">
+    <link rel="stylesheet" href="../CSS/radial-menu.css">
+    <style>
+        .users-main {
+            min-height: calc(100vh - 56px);
+            max-width: 1152px;
+            margin: 0 auto;
+            padding: 40px 24px 96px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .users-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--ink-hairline);
+        }
+
+        .users-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-muted);
+            margin: 0 0 8px;
+        }
+
+        .users-title {
+            margin: 0;
+            font-size: clamp(28px, 4vw, 36px);
+            line-height: 1.15;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--ink-text);
+        }
+
+        .users-subtitle {
+            margin: 8px 0 0;
+            font-size: 15px;
+            color: var(--ink-secondary);
+            max-width: 560px;
+        }
+
+        .backend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background-color: var(--ink-card);
+            border: 1px solid var(--ink-hairline);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-secondary);
+        }
+
+        .backend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: var(--ink-muted);
+        }
+
+        .backend-pill.online .backend-dot {
+            background-color: var(--ink-positive);
+        }
+
+        .backend-pill.offline .backend-dot {
+            background-color: var(--ink-negative);
+        }
+
+        .auth-shell {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 8px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 4px;
+            border-radius: 10px;
+            background-color: var(--ink-raised);
+            border: 1px solid var(--ink-hairline);
+        }
+
+        .auth-tab {
+            min-height: 36px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--ink-secondary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition:
+                background-color var(--dur-fast) var(--ease-unslop),
+                color var(--dur-fast) var(--ease-unslop);
+        }
+
+        .auth-tab:hover {
+            color: var(--ink-text);
+        }
+
+        .auth-tab[aria-selected="true"] {
+            background-color: var(--ink-card);
+            color: var(--ink-text);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-secondary);
+        }
+
+        .form-hint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background-color: var(--ink-raised);
+            border: 1px solid var(--ink-hairline);
+            color: var(--ink-text);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            line-height: 1.5;
+            transition:
+                border-color var(--dur-fast) var(--ease-unslop),
+                background-color var(--dur-fast) var(--ease-unslop);
+        }
+
+        .form-control.has-toggle {
+            padding-right: 64px;
+        }
+
+        .form-control::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--ink-accent);
+            background-color: var(--ink-page);
+        }
+
+        .toggle-pw-btn {
+            position: absolute;
+            right: 8px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--ink-hairline);
+            background-color: var(--ink-card);
+            color: var(--ink-secondary);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .toggle-pw-btn:hover {
+            color: var(--ink-text);
+            border-color: var(--ink-hairline-strong);
+        }
+
+        .alert-box {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .alert-box.show {
+            display: block;
+        }
+
+        .alert-box.error {
+            background-color: rgba(229, 72, 77, 0.12);
+            color: #ff8e92;
+            border: 1px solid rgba(229, 72, 77, 0.3);
+        }
+
+        .alert-box.success {
+            background-color: rgba(76, 195, 138, 0.12);
+            color: var(--ink-positive);
+            border: 1px solid rgba(76, 195, 138, 0.3);
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 560px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--ink-hairline);
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .profile-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background-color: var(--ink-accent-subtle);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: var(--ink-accent);
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink-text);
+        }
+
+        .profile-handle {
+            margin: 2px 0 0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-muted);
+        }
+
+        .profile-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .meta-item {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background-color: var(--ink-raised);
+            border: 1px solid var(--ink-hairline);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+
+        .meta-value {
+            font-size: 13px;
+            color: var(--ink-text);
+            word-break: break-word;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid var(--ink-hairline);
+        }
+
+        .profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 640px) {
+            .users-main {
+                padding: 24px 16px 88px;
+            }
+            .auth-card,
+            .profile-card {
+                padding: 20px;
+            }
+            .profile-meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="ink-topbar">
+        <div class="ink-topbar-inner">
+            <a href="../index.html" class="ink-brand">
+                <span class="ink-brand-prompt">&gt;</span>
+                <span>krishnang.dev</span>
+            </a>
+            <nav class="ink-nav-links" aria-label="Users navigation">
+                <a href="../index.html" class="ink-nav-link">Home</a>
+                <a href="../forms/connect.html" class="ink-nav-link">Connect</a>
+                <a href="../forms/review.html" class="ink-nav-link">Reviews</a>
+                <a href="./" class="ink-nav-link" aria-current="page">Users</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="users-main">
+        <div class="users-header">
+            <div>
+                <p class="users-eyebrow">&gt; users/auth</p>
+                <h1 class="users-title">User account portal</h1>
+                <p class="users-subtitle">Sign in or create an account backed by the Drogon C++ server and SQLite.</p>
+            </div>
+            <div class="backend-pill" id="backendStatus" aria-live="polite">
+                <span class="backend-dot" aria-hidden="true"></span>
+                <span id="backendStatusText">Checking Drogon backend...</span>
+            </div>
+        </div>
+
+        <section class="auth-shell" aria-label="Authentication">
+            <!-- Unauthenticated Card -->
+            <div class="ink-card auth-card" id="authCard">
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                    <button
+                        type="button"
+                        class="auth-tab"
+                        id="tabLogin"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="loginForm">
+                        Sign in
+                    </button>
+                    <button
+                        type="button"
+                        class="auth-tab"
+                        id="tabSignup"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="signupForm">
+                        Create account
+                    </button>
+                </div>
+
+                <div class="alert-box" id="authAlert" role="alert"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="loginIdentifier" class="form-label">Username or email</label>
+                        <input
+                            type="text"
+                            id="loginIdentifier"
+                            name="identifier"
+                            class="form-control"
+                            placeholder="alice or alice@example.com"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <div class="input-wrap">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                class="form-control has-toggle"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+                            <button type="button" class="toggle-pw-btn" data-toggle-target="loginPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="ink-btn ink-btn-primary" id="loginSubmitBtn">Sign in</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signupForm" class="auth-form hidden" novalidate>
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="signupUsername" class="form-label">Username</label>
+                            <span class="form-hint">3-32 chars</span>
+                        </div>
+                        <input
+                            type="text"
+                            id="signupUsername"
+                            name="username"
+                            class="form-control"
+                            placeholder="e.g. krishnang_dev"
+                            autocomplete="username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="signupDisplayName" class="form-label">Display name</label>
+                            <span class="form-hint">Optional</span>
+                        </div>
+                        <input
+                            type="text"
+                            id="signupDisplayName"
+                            name="display_name"
+                            class="form-control"
+                            placeholder="Your name"
+                            autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="signupEmail" class="form-label">Email</label>
+                            <span class="form-hint">Optional</span>
+                        </div>
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            name="email"
+                            class="form-control"
+                            placeholder="you@example.com"
+                            autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <span class="form-hint">Min 6 chars</span>
+                        </div>
+                        <div class="input-wrap">
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                name="password"
+                                class="form-control has-toggle"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required>
+                            <button type="button" class="toggle-pw-btn" data-toggle-target="signupPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPasswordConfirm" class="form-label">Confirm password</label>
+                        <input
+                            type="password"
+                            id="signupPasswordConfirm"
+                            name="password_confirm"
+                            class="form-control"
+                            placeholder="Repeat password"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="ink-btn ink-btn-accent" id="signupSubmitBtn">Create account</button>
+                </form>
+            </div>
+
+            <!-- Authenticated Profile Card -->
+            <div class="ink-card profile-card hidden" id="profileCard">
+                <div class="profile-top">
+                    <div class="profile-identity">
+                        <div class="profile-avatar" id="profileAvatar">U</div>
+                        <div>
+                            <h2 class="profile-name" id="profileDisplayName">User</h2>
+                            <p class="profile-handle" id="profileUsername">@user</p>
+                        </div>
+                    </div>
+                    <span class="backend-pill online">
+                        <span class="backend-dot" aria-hidden="true"></span>
+                        <span>Active session</span>
+                    </span>
+                </div>
+
+                <div class="profile-meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">User ID</span>
+                        <span class="meta-value tabular-nums" id="profileId">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Email</span>
+                        <span class="meta-value" id="profileEmail">Not set</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Created</span>
+                        <span class="meta-value tabular-nums" id="profileCreated">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Last login</span>
+                        <span class="meta-value tabular-nums" id="profileLastLogin">—</span>
+                    </div>
+                </div>
+
+                <div class="alert-box" id="profileAlert" role="alert"></div>
+
+                <form id="profileUpdateForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="editDisplayName" class="form-label">Display name</label>
+                        <input
+                            type="text"
+                            id="editDisplayName"
+                            name="display_name"
+                            class="form-control"
+                            placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEmail" class="form-label">Email</label>
+                        <input
+                            type="email"
+                            id="editEmail"
+                            name="email"
+                            class="form-control"
+                            placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="editCurrentPassword" class="form-label">Current password</label>
+                            <span class="form-hint">Only if changing password</span>
+                        </div>
+                        <input
+                            type="password"
+                            id="editCurrentPassword"
+                            name="current_password"
+                            class="form-control"
+                            placeholder="Current password"
+                            autocomplete="current-password">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="editNewPassword" class="form-label">New password</label>
+                            <span class="form-hint">Optional, min 6 chars</span>
+                        </div>
+                        <input
+                            type="password"
+                            id="editNewPassword"
+                            name="new_password"
+                            class="form-control"
+                            placeholder="Leave blank to keep existing"
+                            autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="ink-btn ink-btn-accent ink-btn-sm" id="profileSaveBtn">Save changes</button>
+                </form>
+
+                <div class="profile-actions">
+                    <div class="profile-links">
+                        <button type="button" class="ink-btn ink-btn-secondary ink-btn-sm" id="refreshProfileBtn">Refresh</button>
+                        <a href="../forms/review.html" class="ink-btn ink-btn-secondary ink-btn-sm">Leave a review</a>
+                        <a href="../index.html" class="ink-btn ink-btn-secondary ink-btn-sm">Back to portfolio</a>
+                    </div>
+                    <button type="button" class="ink-btn ink-btn-primary ink-btn-sm" id="logoutBtn">Sign out</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="radial-menu-container">
+        <nav class="menu" aria-label="Quick navigation menu">
+            <button type="button" class="center-btn" aria-label="Toggle navigation actions" title="Quick navigation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+            <a href="../forms/connect.html" class="action action-n" aria-label="Connect">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span class="tooltip">Connect</span>
+            </a>
+            <a href="./index.html" class="action action-e" aria-label="Users">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span class="tooltip">Users</span>
+            </a>
+            <a href="../fun/game/game.html" class="action action-s" aria-label="Arcade">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span class="tooltip">Arcade</span>
+            </a>
+            <a href="../index.html" class="action action-w" aria-label="Home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="tooltip">Home</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

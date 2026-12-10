@@ -1,0 +1,11 @@
+# Unused Assets in Root Directory (/home/krishnang/krishnang.dev-personal-website-project)
+
+## Unused Media Assets (Moved to ./assets/)
+assets/AUDIO.mp3
+
+## Other Unreferenced Root Files (Non-Media / Leftover Artifacts)
+agy.info.save
+agy.info.save.1
+agy.info.save.2
+agy.info.save.3
+agy.info.save.4

@@ -8,7 +8,9 @@
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
     "build:js": "esbuild src/main.jsx --bundle --format=iife --target=es2020 --outfile=dist/bundle.js --minify",
-    "build": "npm run build:css && npm run build:js"
+    "build": "npm run build:css && npm run build:js",
+    "build:db": "cmake -B \"accept review/build\" -S \"accept review\" -DCMAKE_BUILD_TYPE=Release && cmake --build \"accept review/build\" -j",
+    "start:db": "\"./accept review/build/accept_review_server\""
   },
   "repository": {
     "type": "git",
@@ -29,6 +31,7 @@
     "@vercel/analytics": "^2.0.1",
     "phaser": "^4.2.1",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "sakura-rain": "^0.1.0"
   }
 }

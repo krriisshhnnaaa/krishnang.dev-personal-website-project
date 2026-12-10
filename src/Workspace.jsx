@@ -65,11 +65,7 @@ export const defaultHeroPanels = [
  * Header Content component rendered inside standard HTML <header>
  * Free of plasma-ui library functions
  */
-export function HeaderContent({ mood, setMood, viewMode, setViewMode, onResetLayout }) {
-  const handleMoodChange = (newMood) => {
-    if (setMood) setMood(newMood);
-  };
-
+export function HeaderContent({ viewMode, setViewMode, onResetLayout }) {
   return (
     <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between header-inner w-full">
       {/* Logo & Terminal Badge */}
@@ -85,8 +81,8 @@ export function HeaderContent({ mood, setMood, viewMode, setViewMode, onResetLay
           <span className="logo-glyph-close">&gt;</span>
         </button>
 
-        <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/60 border border-slate-800/80 text-xs font-mono text-slate-300">
-          <span className="text-cyan-400 font-bold">&gt;</span> krishnang.dev
+        <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-mono text-slate-800">
+          <span className="text-blue-600 font-bold">&gt;</span> krishnang.dev
         </span>
       </div>
 
@@ -94,19 +90,19 @@ export function HeaderContent({ mood, setMood, viewMode, setViewMode, onResetLay
       <nav className="site-nav flex items-center gap-1.5 sm:gap-3" aria-label="Primary navigation">
         <a
           href="#activity"
-          className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-900/60 border border-transparent hover:border-slate-800 transition-all duration-200"
+          className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-all duration-200"
         >
           Activity
         </a>
         <a
           href="#blog-activity"
-          className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-900/60 border border-transparent hover:border-slate-800 transition-all duration-200"
+          className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-all duration-200"
         >
           Writing
         </a>
         <a
           href="#freelance"
-          className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 hover:bg-slate-900/60 border border-transparent hover:border-slate-800 transition-all duration-200"
+          className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-all duration-200"
         >
           Services
         </a>
@@ -118,31 +114,11 @@ export function HeaderContent({ mood, setMood, viewMode, setViewMode, onResetLay
             onClick={() => {
               setViewMode(viewMode === "page" ? "workspace" : "page");
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-purple-300 bg-purple-950/40 border border-purple-500/30 hover:border-purple-400/60 hover:bg-purple-900/40 transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-800 bg-slate-100 border border-slate-300 hover:border-slate-400 hover:bg-slate-200 transition-all"
             title="Toggle between full page and floating workspace grid"
           >
-            <span>{viewMode === "workspace" ? "📄 Portfolio View" : "🔮 Workspace Grid"}</span>
+            <span>{viewMode === "workspace" ? "Portfolio View" : "Workspace Grid"}</span>
           </button>
-        )}
-
-        {/* Mood Selector Switcher */}
-        {setMood && (
-          <div className="hidden xl:flex items-center gap-1 p-1 rounded-lg bg-slate-900/60 border border-slate-800 text-[11px] font-mono">
-            {["tidal", "aurora", "ember"].map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => handleMoodChange(m)}
-                className={`px-2 py-0.5 rounded transition-colors ${
-                  mood === m
-                    ? "bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {m}
-              </button>
-            ))}
-          </div>
         )}
 
         {/* Reset Positions */}
@@ -152,7 +128,7 @@ export function HeaderContent({ mood, setMood, viewMode, setViewMode, onResetLay
             onClick={() => {
               onResetLayout();
             }}
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-slate-200 bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800 transition-all"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono text-slate-600 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all"
             title="Snap all dragged panels back to default positions"
           >
             Reset
@@ -161,8 +137,10 @@ export function HeaderContent({ mood, setMood, viewMode, setViewMode, onResetLay
 
         {/* Quick Action CTA */}
         <a
-          href="#freelance"
-          className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold uppercase tracking-wider text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 hover:border-cyan-400 shadow-sm hover:shadow-glow-cyan transition-all duration-300"
+          href="https://www.linkedin.com/in/krishnang-pandey/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-blue-600 border border-blue-600 hover:bg-blue-700 transition-all duration-300"
         >
           Hire Me <span>↗</span>
         </a>
@@ -542,7 +520,6 @@ export function ConnectContent() {
  */
 export function Workspace({ panels = defaultHeroPanels, viewMode, setViewMode }) {
   const [positions, setPositions] = useState(() => loadSavedPositions());
-  const [mood, setMood] = useState("tidal");
 
   const savePosition = (id, offset) => {
     setPositions((prev) => {
@@ -564,10 +541,8 @@ export function Workspace({ panels = defaultHeroPanels, viewMode, setViewMode })
   return (
     <>
       {/* Site Header & Navigation (Standard HTML Header - No Plasma UI) */}
-      <header className="fixed top-0 inset-x-0 z-50 h-20 backdrop-blur-xl bg-slate-950/75 border-b border-slate-800/60 transition-all duration-300 site-header">
+      <header className="fixed top-0 inset-x-0 z-50 h-20 backdrop-blur-xl bg-white/95 border-b border-slate-200 transition-all duration-300 site-header">
         <HeaderContent
-          mood={mood}
-          setMood={setMood}
           viewMode={viewMode}
           setViewMode={setViewMode}
           onResetLayout={handleReset}
@@ -575,16 +550,15 @@ export function Workspace({ panels = defaultHeroPanels, viewMode, setViewMode })
       </header>
 
       <PlasmaProvider
-        mood={mood}
         ground="clear"
-        background="bg.jpg"
+        background="#ffffff"
         zIndex={1}
-        theme="dark"
+        theme="light"
         radius={22}
         blend={24}
         grid={24}
         grain={0}
-        glow={0.6}
+        glow={0.25}
       >
         {/* Mapped Draggable Panels */}
         <div className="workspace-panels-grid max-w-7xl mx-auto px-6 sm:px-8 pt-28 pb-16 grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
@@ -595,7 +569,7 @@ export function Workspace({ panels = defaultHeroPanels, viewMode, setViewMode })
               padding={20}
               offset={positions[p.id] || p.offset}
               onDragEnd={(o) => savePosition(p.id, o)}
-              className={`plasma-hero-panel plasma-panel-${p.id} rounded-2xl border border-slate-800/60 backdrop-blur-md transition-shadow duration-300 ${
+              className={`plasma-hero-panel plasma-panel-${p.id} rounded-2xl border border-slate-200 backdrop-blur-md transition-shadow duration-300 ${
                 p.id === "hero-intro" ? "md:col-span-2" : ""
               }`}
             >

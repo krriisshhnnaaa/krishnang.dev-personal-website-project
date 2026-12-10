@@ -762,6 +762,23 @@ header.site-header {
   -webkit-backdrop-filter: blur(20px);
 }
 
+.workspace-light {
+  background-color: #ffffff !important;
+  color: #0f172a;
+}
+
+.workspace-light header.site-header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.workspace-light .plasma-hero-panel {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.18);
+  color: #f8fafc;
+}
+
 /* Workspace Stage */
 .workspace-panels-grid {
   min-height: calc(100vh - 12rem);

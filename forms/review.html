@@ -227,7 +227,6 @@
             </a>
             <nav class="ink-nav-links" aria-label="Reviews navigation">
                 <a href="../index.html" class="ink-nav-link">Home</a>
-                <a href="choicepage.html" class="ink-nav-link">Portal</a>
                 <a href="connect.html" class="ink-nav-link">Connect</a>
                 <a href="review.html" class="ink-nav-link" aria-current="page">Reviews</a>
                 <a href="../fun/game/game.html" class="ink-nav-link">Arcade</a>
@@ -299,12 +298,12 @@
                 </svg>
                 <span class="tooltip">Connect</span>
             </a>
-            <a href="choicepage.html" class="action action-e" aria-label="Portal">
+            <a href="../users/index.html" class="action action-e" aria-label="Users">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
                 </svg>
-                <span class="tooltip">Portal</span>
+                <span class="tooltip">Users</span>
             </a>
             <a href="../fun/game/game.html" class="action action-s" aria-label="Arcade">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -420,14 +419,48 @@
             updateCount(reviewsList.length);
         }
 
+        const DEFAULT_FALLBACK_API = 'http://127.0.0.1:8080';
+        let reviewApiBasePromise = null;
+
+        function resolveReviewApiBase() {
+            if (reviewApiBasePromise) return reviewApiBasePromise;
+
+            reviewApiBasePromise = (async () => {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const raw = params.get('api');
+                    if (raw) return raw.replace(/\/+$/, '');
+                } catch (e) {}
+
+                if (window.location.protocol !== 'file:') {
+                    try {
+                        const res = await fetch('/api/health', { method: 'GET' });
+                        if (res.ok) return '';
+                    } catch (e) {}
+                }
+
+                try {
+                    const res = await fetch(`${DEFAULT_FALLBACK_API}/api/health`, { method: 'GET' });
+                    if (res.ok) return DEFAULT_FALLBACK_API;
+                } catch (e) {}
+
+                return null;
+            })();
+
+            return reviewApiBasePromise;
+        }
+
         async function fetchReviews() {
             try {
-                const res = await fetch('/api/reviews', { method: 'GET' });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data) && data.length > 0) {
-                        renderAllReviews(data);
-                        return;
+                const apiBase = await resolveReviewApiBase();
+                if (apiBase !== null) {
+                    const res = await fetch(`${apiBase}/api/reviews`, { method: 'GET' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data) && data.length > 0) {
+                            renderAllReviews(data);
+                            return;
+                        }
                     }
                 }
             } catch (err) {
@@ -462,11 +495,14 @@
             updateCount(container.children.length);
 
             try {
-                await fetch('/api/reviews', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(newReview)
-                });
+                const apiBase = await resolveReviewApiBase();
+                if (apiBase !== null) {
+                    await fetch(`${apiBase}/api/reviews`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newReview)
+                    });
+                }
             } catch (err) {
                 // Local copy already saved
             }
