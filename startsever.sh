@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+cd "$(dirname "$0")"
+
+echo "Bringing the server alive..."
+
+if [ ! -x "./accept review/build/accept_review_server" ]; then
+    cmake -B "accept review/build" -S "accept review" -DCMAKE_BUILD_TYPE=Release
+    cmake --build "accept review/build" -j
+fi
+
+"./accept review/build/accept_review_server" &
+SERVER_PID=$!
+
+sleep 0.5
+if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    wait "$SERVER_PID"
+    exit $?
+fi
+
+echo "THE SERVER IS ALIVE ! "
