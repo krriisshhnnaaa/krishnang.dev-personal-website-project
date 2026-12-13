@@ -4,3 +4,12 @@ node_modules/
 data/
 accept review/build/
 accept review/data/
+agent-skills/
+dist/
+my-agent/
+agy.info
+agy.info.save*
+users/
+shop/
+assets_unused.txt
+
