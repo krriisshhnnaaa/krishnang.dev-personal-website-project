@@ -22,10 +22,10 @@
   --logo-shift-y: 0px;
   --logo-interaction-strength: 0;
 
-  --cyber-cyan: #5c9df5;
-  --cyber-blue: #3b82f6;
-  --cyber-violet: #eaccb6;
-  --cyber-magenta: #e89a6c;
+  --cyber-cyan: #1f4e34;
+  --cyber-blue: #248a57;
+  --cyber-violet: #b86e18;
+  --cyber-magenta: #d4a373;
 }
 
 /* ==========================================================================
@@ -46,18 +46,18 @@
   user-select: none;
   cursor: pointer;
   outline: none;
-  background: rgba(12, 23, 40, 0.8);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 12px;
-  border: 1px solid rgba(92, 157, 245, 0.25);
+  border: 1px solid rgba(22, 22, 20, 0.14);
   perspective: 800px;
   transform-style: preserve-3d;
   will-change: transform, filter, box-shadow;
   box-shadow: 
-    0 8px 24px rgba(5, 10, 20, 0.55),
-    inset 0 1px 0 rgba(234, 204, 182, 0.2),
-    0 0 calc(18px * var(--logo-interaction-strength, 0)) rgba(92, 157, 245, calc(0.3 * var(--logo-interaction-strength, 0)));
+    0 10px 26px -10px rgba(22, 22, 20, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 calc(16px * var(--logo-interaction-strength, 0)) rgba(31, 78, 52, calc(0.22 * var(--logo-interaction-strength, 0)));
   
   /* 3D tilt and micro-shift reacting to cursor */
   transform: 
@@ -102,11 +102,11 @@
   border-radius: 14px;
   background: conic-gradient(
     from 0deg,
-    rgba(92, 157, 245, 0.85),
-    rgba(234, 204, 182, 0.85),
-    rgba(232, 154, 108, 0.85),
-    rgba(59, 130, 246, 0.85),
-    rgba(92, 157, 245, 0.85)
+    rgba(31, 78, 52, 0.35),
+    rgba(184, 110, 24, 0.35),
+    rgba(36, 138, 87, 0.35),
+    rgba(22, 22, 20, 0.2),
+    rgba(31, 78, 52, 0.35)
   );
   z-index: -2;
   opacity: calc(0.35 + 0.45 * var(--logo-interaction-strength, 0));
@@ -130,14 +130,14 @@
   background: 
     radial-gradient(
       circle at var(--logo-light-x, 50%) var(--logo-light-y, 30%),
-      rgba(255, 255, 255, 0.25) 0%,
-      rgba(92, 157, 245, 0.15) 35%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(31, 78, 52, 0.06) 35%,
       transparent 70%
     ),
     linear-gradient(
       145deg,
-      rgba(19, 36, 63, 0.92) 0%,
-      rgba(10, 20, 36, 0.96) 100%
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(245, 243, 237, 0.98) 100%
     );
   z-index: -1;
   pointer-events: none;
@@ -148,18 +148,18 @@
    ========================================================================== */
 #personal-logo .logo-glyph-open,
 .personal-logo .logo-glyph-open {
-  color: #5c9df5;
-  text-shadow: 0 0 12px rgba(92, 157, 245, 0.7);
+  color: #1f4e34;
+  text-shadow: none;
   transition: all 0.2s ease;
 }
 
 #personal-logo .logo-glyph-slash,
 .personal-logo .logo-glyph-slash {
-  background: linear-gradient(135deg, #f0b892 0%, #eaccb6 100%);
+  background: linear-gradient(135deg, #161614 0%, #9a6b3b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px rgba(234, 204, 182, 0.75));
+  filter: none;
   margin: 0 0.15rem;
   display: inline-block;
   transform: scale(1.15) rotate(4deg);
@@ -168,8 +168,8 @@
 
 #personal-logo .logo-glyph-close,
 .personal-logo .logo-glyph-close {
-  color: #5c9df5;
-  text-shadow: 0 0 12px rgba(92, 157, 245, 0.7);
+  color: #1f4e34;
+  text-shadow: none;
   transition: all 0.2s ease;
 }
 
@@ -177,11 +177,11 @@
 #personal-logo:hover,
 .personal-logo:hover,
 .personal-logo.logo--hovered {
-  border-color: rgba(92, 157, 245, 0.6);
+  border-color: rgba(31, 78, 52, 0.45);
   box-shadow: 
-    0 12px 32px rgba(5, 10, 20, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 0 25px rgba(92, 157, 245, 0.35);
+    0 12px 28px -10px rgba(22, 22, 20, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 18px rgba(31, 78, 52, 0.18);
 }
 
 #personal-logo:hover .logo-glyph-slash,
@@ -206,9 +206,9 @@
 /* Keyboard Focus */
 #personal-logo:focus-visible,
 .personal-logo:focus-visible {
-  outline: 2px solid #5c9df5;
+  outline: 2px solid #1f4e34;
   outline-offset: 4px;
-  box-shadow: 0 0 25px rgba(92, 157, 245, 0.5);
+  box-shadow: 0 0 18px rgba(31, 78, 52, 0.3);
 }
 
 /* ==========================================================================

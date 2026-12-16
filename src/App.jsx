@@ -28,6 +28,9 @@ export function App() {
       if (typeof window.initTerminal === "function") {
         window.initTerminal();
       }
+      if (typeof window.initTerminalAnimations === "function") {
+        window.initTerminalAnimations();
+      }
       if (typeof window.initGitHubActivity === "function") {
         window.initGitHubActivity();
       }
@@ -42,7 +45,7 @@ export function App() {
   // If in dedicated workspace dashboard mode, render Workspace component
   if (viewMode === "workspace") {
     return (
-      <div className="plasma-app-root workspace-light bg-white min-h-screen text-slate-900">
+      <div className="plasma-app-root workspace-light bg-ink-page min-h-screen text-ink-text">
         <Workspace
           panels={defaultHeroPanels}
           viewMode={viewMode}
@@ -55,9 +58,9 @@ export function App() {
   return (
     <>
       {/* Sticky Header Navigation */}
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-ink-page">
+      <header className="sticky top-0 z-40 w-full border-b border-ink-border bg-ink-page/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2 font-mono text-sm font-medium text-ink-text hover:text-white transition-colors duration-150 ease-unslop">
+          <a href="#" className="flex items-center gap-2 font-mono text-sm font-medium text-ink-text hover:text-ink-accent transition-colors duration-150 ease-unslop">
             <span className="text-ink-accent font-semibold">&gt;</span>
             <span>krishnang.dev</span>
           </a>
@@ -72,7 +75,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setViewMode("workspace")}
-              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono text-ink-muted hover:text-ink-secondary bg-ink-raised border border-white/[0.08] transition-colors duration-150 ease-unslop"
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono text-ink-muted hover:text-ink-text bg-ink-card border border-ink-border shadow-subtle transition-colors duration-150 ease-unslop"
               title="Switch to floating workspace panels"
             >
               <span>Workspace grid</span>
@@ -85,11 +88,11 @@ export function App() {
       <main id="main-content" className="relative z-10 max-w-6xl mx-auto px-6">
 
         {/* Hero Section (Asymmetric Split: Bio Left, Terminal Right) */}
-        <section id="hero" className="w-full pt-12 sm:pt-16 pb-16 border-b border-white/[0.08]">
+        <section id="hero" className="w-full pt-12 sm:pt-16 pb-16 border-b border-ink-border">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left: Identity & CTAs */}
             <div className="lg:col-span-6 flex flex-col items-start gap-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-ink-raised border border-white/[0.08] text-xs font-mono text-ink-secondary">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-ink-card border border-ink-border shadow-subtle text-xs font-mono text-ink-secondary">
                 <span className="w-1.5 h-1.5 rounded-full bg-ink-accent"></span>
                 <span>Systems software &amp; applied AI</span>
               </div>
@@ -105,14 +108,14 @@ export function App() {
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <HoldToConfirm onConfirm={handleDownloadResume} />
-                <a href="forms/connect.html" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-ink-raised hover:bg-white/[0.08] text-ink-text border border-white/[0.08] active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-unslop">
+                <a href="forms/connect.html" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-ink-card hover:bg-ink-hover text-ink-text border border-ink-border shadow-subtle active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-unslop">
                   <span>Contact me</span>
                   <svg className="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" /></svg>
                 </a>
               </div>
 
               <p className="text-xs font-mono text-ink-muted flex items-center gap-2">
-                <kbd className="px-2 py-0.5 rounded bg-ink-raised border border-white/[0.12] text-ink-secondary">help</kbd>
+                <kbd className="terminal-cmd-pill">help</kbd>
                 <span>Type commands in the shell to inspect projects</span>
               </p>
             </div>
@@ -145,7 +148,7 @@ export function App() {
         </section>
 
         {/* Activity Section (GitHub Commits & Technical Writing) */}
-        <section id="activity" className="w-full scroll-mt-20 py-12 border-b border-white/[0.08]">
+        <section id="activity" className="w-full scroll-mt-20 py-12 border-b border-ink-border">
           <div className="space-y-6">
             <div>
               <p className="text-xs font-mono text-ink-muted mb-1">Activity</p>
@@ -159,15 +162,15 @@ export function App() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
               {/* GitHub Feed */}
-              <div className="p-6 rounded-2xl bg-ink-card border border-white/[0.08] flex flex-col justify-between">
+              <div className="p-6 rounded-2xl bg-ink-card border border-ink-border shadow-subtle flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.08]">
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-ink-border">
                     <div className="flex items-center gap-2.5">
                       <svg className="w-4 h-4 text-ink-muted" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                       <h3 className="text-sm font-medium text-ink-text font-mono">GitHub commits</h3>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-secondary bg-ink-raised px-2 py-1 rounded border border-white/[0.08]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-secondary bg-ink-raised px-2 py-1 rounded border border-ink-border">
+                      <span className="w-1.5 h-1.5 rounded-full bg-ink-positive"></span>
                       Live sync
                     </span>
                   </div>
@@ -177,14 +180,14 @@ export function App() {
               </div>
 
               {/* Writing Feed */}
-              <div id="writing" className="p-6 rounded-2xl bg-ink-card border border-white/[0.08] flex flex-col justify-between scroll-mt-20">
+              <div id="writing" className="p-6 rounded-2xl bg-ink-card border border-ink-border shadow-subtle flex flex-col justify-between scroll-mt-20">
                 <div>
-                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.08]">
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-ink-border">
                     <div className="flex items-center gap-2.5">
                       <svg className="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
                       <h3 className="text-sm font-medium text-ink-text font-mono">Recent writing</h3>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-secondary bg-ink-raised px-2 py-1 rounded border border-white/[0.08]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-ink-secondary bg-ink-raised px-2 py-1 rounded border border-ink-border">
                       Notes &amp; essays
                     </span>
                   </div>
@@ -211,7 +214,7 @@ export function App() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Services Matrix (7 cols) */}
-              <div className="lg:col-span-7 p-6 rounded-2xl bg-ink-card border border-white/[0.08] flex flex-col justify-between">
+              <div className="lg:col-span-7 p-6 rounded-2xl bg-ink-card border border-ink-border shadow-subtle flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-medium text-ink-text mb-4 flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-ink-accent"></span>
@@ -219,28 +222,28 @@ export function App() {
                   </h3>
 
                   <ul className="space-y-3">
-                    <li className="p-4 rounded-xl bg-ink-raised border border-white/[0.08] text-sm text-ink-secondary flex items-start gap-3">
+                    <li className="p-4 rounded-xl bg-ink-raised border border-ink-border text-sm text-ink-secondary flex items-start gap-3">
                       <span className="text-ink-accent font-mono text-xs pt-0.5 tabular-nums">01</span>
                       <div>
                         <span className="font-medium text-ink-text">Full-Stack Web Applications</span>
                         <p className="text-xs text-ink-muted mt-1">Next.js, Node.js, Express, REST APIs, Tailwind CSS</p>
                       </div>
                     </li>
-                    <li className="p-4 rounded-xl bg-ink-raised border border-white/[0.08] text-sm text-ink-secondary flex items-start gap-3">
+                    <li className="p-4 rounded-xl bg-ink-raised border border-ink-border text-sm text-ink-secondary flex items-start gap-3">
                       <span className="text-ink-accent font-mono text-xs pt-0.5 tabular-nums">02</span>
                       <div>
                         <span className="font-medium text-ink-text">AI &amp; Local LLM Tooling</span>
                         <p className="text-xs text-ink-muted mt-1">Multi-agent workflows, Ollama, CLI assistants, RAG pipelines</p>
                       </div>
                     </li>
-                    <li className="p-4 rounded-xl bg-ink-raised border border-white/[0.08] text-sm text-ink-secondary flex items-start gap-3">
+                    <li className="p-4 rounded-xl bg-ink-raised border border-ink-border text-sm text-ink-secondary flex items-start gap-3">
                       <span className="text-ink-accent font-mono text-xs pt-0.5 tabular-nums">03</span>
                       <div>
                         <span className="font-medium text-ink-text">Database Architecture &amp; Caching</span>
                         <p className="text-xs text-ink-muted mt-1">PostgreSQL, MySQL, MongoDB, Redis caching and optimization</p>
                       </div>
                     </li>
-                    <li className="p-4 rounded-xl bg-ink-raised border border-white/[0.08] text-sm text-ink-secondary flex items-start gap-3">
+                    <li className="p-4 rounded-xl bg-ink-raised border border-ink-border text-sm text-ink-secondary flex items-start gap-3">
                       <span className="text-ink-accent font-mono text-xs pt-0.5 tabular-nums">04</span>
                       <div>
                         <span className="font-medium text-ink-text">High-Performance Automation</span>
@@ -250,15 +253,15 @@ export function App() {
                   </ul>
                 </div>
 
-                <p className="text-xs font-mono text-ink-muted mt-6 pt-4 border-t border-white/[0.08]">
+                <p className="text-xs font-mono text-ink-muted mt-6 pt-4 border-t border-ink-border">
                   Available for contract work, freelance projects, and research partnerships
                 </p>
               </div>
 
               {/* Collaboration Card (5 cols) */}
-              <div className="lg:col-span-5 p-6 rounded-2xl bg-ink-card border border-white/[0.08] flex flex-col justify-between">
+              <div className="lg:col-span-5 p-6 rounded-2xl bg-ink-card border border-ink-border shadow-subtle flex flex-col justify-between">
                 <div className="space-y-4">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ink-raised text-xs font-mono text-ink-secondary border border-white/[0.08]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ink-raised text-xs font-mono text-ink-secondary border border-ink-border">
                     Collaboration
                   </span>
 
@@ -271,7 +274,7 @@ export function App() {
                   </p>
                 </div>
 
-                <div className="pt-6 border-t border-white/[0.08] space-y-3">
+                <div className="pt-6 border-t border-ink-border space-y-3">
                   <a href="mailto:hello@krishnang.dev" className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-ink-accent hover:bg-ink-accent-hover text-white active:scale-[0.98] transition-[background-color,transform] duration-150 ease-unslop">
                     <span>hello@krishnang.dev</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" /></svg>
@@ -287,7 +290,7 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t border-white/[0.08] py-8 text-xs font-mono text-ink-muted relative z-10">
+      <footer className="w-full border-t border-ink-border py-8 text-xs font-mono text-ink-muted relative z-10">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>&copy; 2026 Krishnang Pandey</p>
           <div className="flex items-center gap-6">

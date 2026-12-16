@@ -68,7 +68,7 @@ class SignupController : public drogon::HttpController<SignupController> {
         const std::string usernameLower = auth_utils::toLower(username);
 
         db->execSqlAsync(
-            "SELECT id, username, email FROM users WHERE username_lower = ? OR (? <> '' AND email_lower = ?) LIMIT 1",
+            "SELECT id, username, email FROM users WHERE username_lower = $1 OR ($2 <> '' AND email_lower = $3) LIMIT 1",
             [db, cbPtr, session, username, usernameLower, displayName, email, passwordHash](
                 const drogon::orm::Result &existing) {
                 if (!existing.empty()) {
@@ -82,14 +82,21 @@ class SignupController : public drogon::HttpController<SignupController> {
 
                 db->execSqlAsync(
                     "INSERT INTO users (username, username_lower, display_name, email, email_lower, password_hash, last_login_at) "
-                    "VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)",
+                    "VALUES ($1, $2, $3, $4, $5, $6, NOW()) "
+                    "RETURNING id",
                     [db, cbPtr, session, username, usernameLower, displayName, email](
                         const drogon::orm::Result &insertResult) {
-                        const int64_t newUserId = static_cast<int64_t>(insertResult.insertId());
+                        if (insertResult.empty()) {
+                            (*cbPtr)(auth_utils::makeJsonError(
+                                drogon::k500InternalServerError,
+                                "User created but id was not returned"));
+                            return;
+                        }
+                        const int64_t newUserId = insertResult[0]["id"].as<int64_t>();
                         auth_utils::setSessionUser(session, newUserId, username, displayName, email);
 
                         db->execSqlAsync(
-                            "SELECT id, username, display_name, email, created_at, last_login_at FROM users WHERE id = ?",
+                            auth_utils::kSelectUserWithPrefsSql,
                             [cbPtr](const drogon::orm::Result &rows) {
                                 if (rows.empty()) {
                                     (*cbPtr)(auth_utils::makeJsonError(

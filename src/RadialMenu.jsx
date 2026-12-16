@@ -12,7 +12,7 @@ import "../CSS/radial-menu.css";
  * North = open connect.html
  * East  = open users/index.html
  * South = open game.html
- * West  = open review.html
+ * West  = open shop/shop.html
  */
 export function RadialMenu({ basePath = "" }) {
   const [active, setActive] = useState(false);
@@ -20,7 +20,7 @@ export function RadialMenu({ basePath = "" }) {
   const connectPath = basePath ? `${basePath}forms/connect.html` : "forms/connect.html";
   const usersPath = basePath ? `${basePath}users/index.html` : "users/index.html";
   const gamePath = basePath ? `${basePath}fun/game/game.html` : "fun/game/game.html";
-  const reviewPath = basePath ? `${basePath}forms/review.html` : "forms/review.html";
+  const shopPath = basePath ? `${basePath}shop/shop.html` : "shop/shop.html";
 
   return (
     <div className="radial-menu-container">
@@ -84,17 +84,19 @@ export function RadialMenu({ basePath = "" }) {
           <span className="tooltip">GAMES</span>
         </a>
 
-        {/* West: Open review.html */}
+        {/* West: Open shop/shop.html */}
         <a
-          href={reviewPath}
+          href={shopPath}
           className="action action-w"
-          aria-label="REVIEWS"
-          title="REVIEWS"
+          aria-label="SHOP"
+          title="SHOP"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
-          <span className="tooltip">REVIEWS</span>
+          <span className="tooltip">SHOP</span>
         </a>
       </nav>
     </div>

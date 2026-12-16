@@ -8,7 +8,8 @@
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
     "build:js": "esbuild src/main.jsx --bundle --format=iife --target=es2020 --outfile=dist/bundle.js --minify",
-    "build": "npm run build:css && npm run build:js",
+    "build:effects": "esbuild src/user-effects.js --bundle --format=iife --target=es2020 --outfile=dist/user-effects.js --minify",
+    "build": "npm run build:css && npm run build:js && npm run build:effects",
     "build:db": "cmake -B \"accept review/build\" -S \"accept review\" -DCMAKE_BUILD_TYPE=Release && cmake --build \"accept review/build\" -j",
     "start:db": "\"./accept review/build/accept_review_server\""
   },
@@ -32,6 +33,7 @@
     "phaser": "^4.2.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "sakura-rain": "^0.1.0"
+    "sakura-rain": "^0.1.0",
+    "snowdust": "^0.1.0"
   }
 }

@@ -43,7 +43,7 @@
 }
 
 .level-pill.active {
-  color: var(--ink-deep);
+  color: #ffffff;
   background: var(--ink-text);
 }
 
@@ -99,7 +99,7 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--ink-hairline-strong);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 18px 42px -18px rgba(22, 22, 20, 0.22);
   background: var(--ink-deep);
   display: flex;
   align-items: center;
@@ -127,8 +127,8 @@
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%,
-    rgba(0, 0, 0, 0.16) 50%
+    rgba(255, 255, 255, 0) 50%,
+    rgba(22, 22, 20, 0.04) 50%
   );
   background-size: 100% 4px;
   z-index: 5;
@@ -152,7 +152,7 @@
 .hud-hearts {
   display: flex;
   gap: 6px;
-  background: rgba(17, 20, 28, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--ink-hairline);
@@ -175,7 +175,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  background: rgba(17, 20, 28, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--ink-hairline);
@@ -246,7 +246,8 @@
 .game-modal {
   position: absolute;
   inset: 0;
-  background: rgba(7, 8, 13, 0.88);
+  background: rgba(22, 22, 20, 0.45);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,7 +259,7 @@
 .modal-content {
   background: var(--ink-card);
   border: 1px solid var(--ink-hairline-strong);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 50px -16px rgba(22, 22, 20, 0.25);
   border-radius: 16px;
   padding: 28px 24px;
   max-width: 480px;
@@ -325,12 +326,12 @@
 }
 
 .btn-arcade-primary {
-  background: var(--ink-text);
-  color: var(--ink-deep);
+  background: var(--ink-accent);
+  color: #ffffff;
 }
 
 .btn-arcade-primary:hover {
-  background: #ffffff;
+  background: var(--ink-accent-hover);
 }
 
 .btn-arcade-secondary {

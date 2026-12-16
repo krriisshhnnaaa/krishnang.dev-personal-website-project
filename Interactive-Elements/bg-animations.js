@@ -45,12 +45,11 @@
         },
 
         colors: [
-            'rgba(246, 249, 254, ',
-            'rgba(246, 249, 254, ', 
-            'rgba(219, 230, 248, ', 
-            'rgba(166, 189, 223, ',
-            'rgba(92, 157, 245, ',
-            'rgba(234, 204, 182, '
+            'rgba(22, 22, 20, ',
+            'rgba(111, 110, 103, ',
+            'rgba(70, 69, 63, ',
+            'rgba(31, 78, 52, ',
+            'rgba(154, 107, 59, '
         ],
 
         influenceRadius: 200,
@@ -60,7 +59,7 @@
         returnSpeed: 0.065,
         maxParticleSpeed: 14,
         constellationDistance: 115,
-        constellationOpacity: 0.16,
+        constellationOpacity: 0.14,
 
         maxDpr: 2,
         zIndex: 0,
@@ -335,13 +334,20 @@
 
         _updateParticles(currentTime) {
             const timeSec = (currentTime - this.startTime) * 0.001;
+            const rawDt = (currentTime - (this.lastFrameTime || currentTime)) * 0.001;
+            const dt = Math.min(0.05, Math.max(0, rawDt));
+            this.lastFrameTime = currentTime;
+
+            const frameRatio = dt > 0 ? dt * 60 : 1;
             const mouse = this.mouse;
             const cfg = this.config;
             const radius = cfg.influenceRadius;
             const enableSwirl = cfg.enableSwirl;
             const enableDrift = cfg.enableDrift;
             const returnSpeed = cfg.returnSpeed;
+            const effectiveReturn = 1 - Math.pow(1 - Math.min(0.99, Math.max(0, returnSpeed)), frameRatio);
             const maxSpeed = cfg.maxParticleSpeed;
+            const effectiveMaxSpeed = maxSpeed ? maxSpeed * frameRatio : 0;
 
             for (let i = 0; i < this.particles.length; i++) {
                 const p = this.particles[i];
@@ -358,11 +364,18 @@
                         const s = smoothstep(0, radius, distance);
                         const influence = 1 - s;
 
-                        const safeDist = Math.max(distance, 1.0);
-                        const ux = dx / safeDist;
-                        const uy = dy / safeDist;
+                        const safeDist = Math.max(distance, 0.001);
 
-                        const radialMagnitude = influence * cfg.gravityStrength;
+                        let ux = dx / safeDist;
+                        let uy = dy / safeDist;
+
+                        if (distance < 0.001) {
+                            const angle = p.phase;
+                            ux = Math.cos(angle);
+                            uy = Math.sin(angle);
+                        }
+
+                        const radialMagnitude = influence * cfg.gravityStrength * 0.65;
                         const radialX = ux * radialMagnitude;
                         const radialY = uy * radialMagnitude;
 
@@ -372,7 +385,7 @@
                         if (enableSwirl) {
                             const tx = -uy * p.spin;
                             const ty = ux * p.spin;
-                            const tangentialMagnitude = influence * cfg.tangentialStrength;
+                            const tangentialMagnitude = influence * cfg.tangentialStrength * 0.65;
                             tangentialX = tx * tangentialMagnitude;
                             tangentialY = ty * tangentialMagnitude;
                         }
@@ -393,13 +406,13 @@
                 const targetX = p.baseX + gravityX + driftX;
                 const targetY = p.baseY + gravityY + driftY;
 
-                let deltaX = (targetX - p.x) * returnSpeed;
-                let deltaY = (targetY - p.y) * returnSpeed;
+                let deltaX = (targetX - p.x) * effectiveReturn;
+                let deltaY = (targetY - p.y) * effectiveReturn;
 
-                if (maxSpeed) {
+                if (effectiveMaxSpeed) {
                     const currentSpeed = Math.hypot(deltaX, deltaY);
-                    if (currentSpeed > maxSpeed) {
-                        const factor = maxSpeed / currentSpeed;
+                    if (currentSpeed > effectiveMaxSpeed) {
+                        const factor = effectiveMaxSpeed / currentSpeed;
                         deltaX *= factor;
                         deltaY *= factor;
                     }
@@ -445,7 +458,7 @@
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
-                    ctx.strokeStyle = `rgba(137, 175, 235, ${alpha.toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(22, 22, 20, ${alpha.toFixed(3)})`;
                     ctx.lineWidth = 0.45;
                     ctx.stroke();
                 }
@@ -495,6 +508,7 @@
             if (this.isRunning || this.isDestroyed) return;
             this.isRunning = true;
             this.startTime = performance.now();
+            this.lastFrameTime = this.startTime;
             this.animationFrameId = requestAnimationFrame(this._animate);
         }
 

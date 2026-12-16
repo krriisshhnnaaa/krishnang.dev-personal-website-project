@@ -265,7 +265,11 @@
                     return `  ${index + 1}. ${proj.id} — ${proj.description}`;
                 }),
                 "",
-                "Type: project <project-name> to open a project repository on GitHub."
+                [
+                    { text: "Type: " },
+                    { cmd: "project <project-name>" },
+                    { text: " to open a project repository on GitHub." }
+                ]
             ];
             this.appendOutputBlock(lines);
         }
@@ -274,9 +278,9 @@
             if (!args || args.length === 0) {
                 const lines = [
                     "Usage:",
-                    "  project <project-name>",
+                    [{ text: "  " }, { cmd: "project <project-name>" }],
                     "",
-                    "Type \"projects\" to view available projects."
+                    [{ text: "Type " }, { cmd: "projects" }, { text: " to view available projects." }]
                 ];
                 this.appendOutputBlock(lines, 'terminal-warning');
                 return;
@@ -290,7 +294,7 @@
                 const lines = [
                     `Project not found: "${args.join(' ')}"`,
                     "",
-                    "Type \"projects\" to view available projects."
+                    [{ text: "Type " }, { cmd: "projects" }, { text: " to view available projects." }]
                 ];
                 this.appendOutputBlock(lines, 'terminal-error');
                 return;
@@ -308,8 +312,11 @@
         cmdHelp() {
             const lines = ["Available commands:"];
             HELP_COMMANDS.forEach(item => {
-                const cmdPadded = item.cmd.padEnd(16, ' ');
-                lines.push(`  ${cmdPadded} ${item.desc}`);
+                lines.push([
+                    { text: "  " },
+                    { cmd: item.cmd },
+                    { text: ` ${item.desc}` }
+                ]);
             });
             this.appendOutputBlock(lines);
         }
@@ -325,12 +332,7 @@
                 `Command not found: ${command}`,
                 "",
                 "Available commands:",
-                "  hello",
-                "  freelance",
-                "  projects",
-                "  project <name>",
-                "  help",
-                "  clear"
+                ...HELP_COMMANDS.map(item => [{ text: "  " }, { cmd: item.cmd }])
             ];
             this.appendOutputBlock(lines, 'terminal-error');
         }
@@ -380,18 +382,35 @@
             this.outputArea.appendChild(lineEl);
         }
 
+        createCommandPill(cmdText) {
+            const pill = document.createElement('span');
+            pill.className = 'terminal-cmd-pill';
+            pill.textContent = cmdText;
+            return pill;
+        }
+
         appendOutputBlock(lines, extraClass = '') {
             if (!this.outputArea) return;
 
             const blockEl = document.createElement('div');
-            blockEl.className = extraClass 
-                ? `terminal-output-block ${extraClass}` 
+            blockEl.className = extraClass
+                ? `terminal-output-block ${extraClass}`
                 : 'terminal-output-block';
 
             lines.forEach(line => {
                 const lineDiv = document.createElement('div');
                 lineDiv.className = 'terminal-output-line';
-                lineDiv.textContent = line.length > 0 ? line : '\u00A0';
+                if (Array.isArray(line)) {
+                    line.forEach(part => {
+                        if (part && typeof part.cmd === 'string') {
+                            lineDiv.appendChild(this.createCommandPill(part.cmd));
+                        } else if (part && typeof part.text === 'string') {
+                            lineDiv.appendChild(document.createTextNode(part.text));
+                        }
+                    });
+                } else {
+                    lineDiv.textContent = line.length > 0 ? line : '\u00A0';
+                }
                 blockEl.appendChild(lineDiv);
             });
 

@@ -1,27 +1,27 @@
 /* ==========================================================================
-   krishnang.dev — Shared Unslop Ink Dark Tokens & Primitives
-   Character: Exact, technical, unhurried
+   krishnang.dev — Shared Warm Paper Studio Tokens & Primitives
+   Character: Tactile, editorial, unhurried
    ========================================================================== */
 
 :root {
-  --ink-deep: #07080d;
-  --ink-page: #0b0d14;
-  --ink-card: #11141c;
-  --ink-raised: #1a1e28;
-  --ink-hover: #222736;
-  --ink-hairline: rgba(238, 240, 245, 0.08);
-  --ink-hairline-strong: rgba(238, 240, 245, 0.16);
+  --ink-deep: #e9e6de;
+  --ink-page: #f5f3ed;
+  --ink-card: #ffffff;
+  --ink-raised: #fafaf7;
+  --ink-hover: #ebe8e0;
+  --ink-hairline: rgba(22, 22, 20, 0.10);
+  --ink-hairline-strong: rgba(22, 22, 20, 0.20);
 
-  --ink-text: #eef0f5;
-  --ink-secondary: #a3a9b8;
-  --ink-muted: #7a8296;
+  --ink-text: #161614;
+  --ink-secondary: #46453f;
+  --ink-muted: #6f6e67;
 
-  --ink-accent: #3b82f6;
-  --ink-accent-hover: #2563eb;
-  --ink-accent-subtle: rgba(59, 130, 246, 0.12);
+  --ink-accent: #1f4e34;
+  --ink-accent-hover: #183e29;
+  --ink-accent-subtle: rgba(31, 78, 52, 0.10);
 
-  --ink-positive: #4cc38a;
-  --ink-negative: #e5484d;
+  --ink-positive: #248a57;
+  --ink-negative: #b9382c;
 
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -51,6 +51,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  background: radial-gradient(circle at 50% 25%, #f8f7f3, #f3f1ec 65%, #e9e6de);
   background-color: var(--ink-page);
   color: var(--ink-text);
   font-family: var(--font-sans);
@@ -60,8 +61,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(59, 130, 246, 0.3);
-  color: #ffffff;
+  background-color: rgba(31, 78, 52, 0.22);
+  color: var(--ink-text);
 }
 
 :focus-visible {
@@ -76,7 +77,9 @@ body {
   z-index: 40;
   width: 100%;
   height: 56px;
-  background-color: var(--ink-page);
+  background-color: rgba(248, 247, 243, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--ink-hairline);
 }
 
@@ -105,7 +108,7 @@ body {
 }
 
 .ink-brand:hover {
-  color: #ffffff;
+  color: var(--ink-accent);
 }
 
 .ink-brand-prompt {
@@ -137,6 +140,7 @@ body {
   background-color: var(--ink-card);
   border: 1px solid var(--ink-hairline);
   border-radius: var(--radius-xl);
+  box-shadow: 0 12px 32px -18px rgba(22, 22, 20, 0.14);
 }
 
 .ink-surface {
@@ -173,12 +177,12 @@ body {
 }
 
 .ink-btn-primary {
-  background-color: var(--ink-text);
-  color: var(--ink-deep);
+  background-color: var(--ink-accent);
+  color: #ffffff;
 }
 
 .ink-btn-primary:hover {
-  background-color: #ffffff;
+  background-color: var(--ink-accent-hover);
 }
 
 .ink-btn-accent {

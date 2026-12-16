@@ -112,7 +112,8 @@
         .form-control:focus {
             outline: none;
             border-color: var(--ink-accent);
-            background-color: var(--ink-page);
+            background-color: var(--ink-card);
+            box-shadow: 0 0 0 3px var(--ink-accent-subtle);
         }
 
         textarea.form-control {
@@ -125,9 +126,9 @@
             padding: 10px 12px;
             border-radius: 8px;
             font-size: 13px;
-            background-color: rgba(76, 195, 138, 0.12);
+            background-color: rgba(36, 138, 87, 0.10);
             color: var(--ink-positive);
-            border: 1px solid rgba(76, 195, 138, 0.25);
+            border: 1px solid rgba(36, 138, 87, 0.25);
         }
 
         .reviews-feed-section {
@@ -267,6 +268,18 @@
                             required>
                     </div>
 
+                    <div class="form-group">
+                        <label for="reviewRating" class="form-label">Rating (optional)</label>
+                        <select id="reviewRating" name="rating" class="form-control">
+                            <option value="">No rating</option>
+                            <option value="5">5 / 5 — Excellent</option>
+                            <option value="4">4 / 5 — Great</option>
+                            <option value="3">3 / 5 — Good</option>
+                            <option value="2">2 / 5 — Fair</option>
+                            <option value="1">1 / 5 — Needs work</option>
+                        </select>
+                    </div>
+
                     <button type="submit" class="ink-btn ink-btn-primary" id="submitBtn">Submit review</button>
                     <div class="status-msg" id="statusMessage" role="status">Review saved.</div>
                 </form>
@@ -388,7 +401,8 @@
 
             const authorElem = document.createElement('span');
             authorElem.className = 'review-author';
-            authorElem.textContent = review.name ? review.name : 'Anonymous';
+            const ratingLabel = review.rating ? ` · ${review.rating}/5` : '';
+            authorElem.textContent = (review.name ? review.name : 'Anonymous') + ratingLabel;
 
             const dateElem = document.createElement('span');
             dateElem.className = 'review-date';
@@ -434,13 +448,13 @@
 
                 if (window.location.protocol !== 'file:') {
                     try {
-                        const res = await fetch('/api/health', { method: 'GET' });
+                        const res = await fetch('/api/health', { method: 'GET', credentials: 'include' });
                         if (res.ok) return '';
                     } catch (e) {}
                 }
 
                 try {
-                    const res = await fetch(`${DEFAULT_FALLBACK_API}/api/health`, { method: 'GET' });
+                    const res = await fetch(`${DEFAULT_FALLBACK_API}/api/health`, { method: 'GET', credentials: 'include' });
                     if (res.ok) return DEFAULT_FALLBACK_API;
                 } catch (e) {}
 
@@ -454,7 +468,7 @@
             try {
                 const apiBase = await resolveReviewApiBase();
                 if (apiBase !== null) {
-                    const res = await fetch(`${apiBase}/api/reviews`, { method: 'GET' });
+                    const res = await fetch(`${apiBase}/api/reviews`, { method: 'GET', credentials: 'include' });
                     if (res.ok) {
                         const data = await res.json();
                         if (Array.isArray(data) && data.length > 0) {
@@ -478,6 +492,8 @@
 
             const review = document.getElementById('reviewContent').value.trim();
             const name = document.getElementById('reviewerName').value.trim();
+            const ratingRaw = document.getElementById('reviewRating').value;
+            const rating = ratingRaw ? Number(ratingRaw) : null;
             if (!review || !name) return;
 
             const newReview = {
@@ -485,6 +501,9 @@
                 content: review,
                 timestamp: new Date().toISOString()
             };
+            if (rating) {
+                newReview.rating = rating;
+            }
 
             const currentList = getStoredReviews();
             currentList.unshift(newReview);
@@ -497,11 +516,15 @@
             try {
                 const apiBase = await resolveReviewApiBase();
                 if (apiBase !== null) {
-                    await fetch(`${apiBase}/api/reviews`, {
+                    const res = await fetch(`${apiBase}/api/reviews`, {
                         method: 'POST',
+                        credentials: 'include',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(newReview)
                     });
+                    if (res.ok) {
+                        statusMessage.textContent = 'Review saved to PostgreSQL.';
+                    }
                 }
             } catch (err) {
                 // Local copy already saved
@@ -517,5 +540,6 @@
 
         fetchReviews();
     </script>
+    <script src="../../../dist/user-effects.js" defer></script>
 </body>
 </html>

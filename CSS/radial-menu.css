@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COMPACT RADIAL ACTION MENU — Unslop Ink Ramp
+   COMPACT RADIAL ACTION MENU — Warm Paper Studio
    Quiet chrome, single easing curve, uniform stroke icons
    ========================================================================== */
 
@@ -27,14 +27,14 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.14);
-  color: #eef0f5;
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.14);
+  color: #161614;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 26px -8px rgba(22, 22, 20, 0.22);
   transition:
     transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -44,14 +44,14 @@
 
 .menu .center-btn:focus-visible,
 .menu .action:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #1f4e34;
   outline-offset: 2px;
 }
 
 .menu .center-btn svg {
   width: 18px;
   height: 18px;
-  stroke: #eef0f5;
+  stroke: #161614;
   stroke-width: 1.5;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -59,8 +59,8 @@
 .menu:hover .center-btn,
 .menu.active .center-btn,
 .menu:focus-within .center-btn {
-  background: #1a1e28;
-  border-color: rgba(238, 240, 245, 0.24);
+  background: #fafaf7;
+  border-color: rgba(31, 78, 52, 0.35);
 }
 
 .menu:hover .center-btn svg,
@@ -78,9 +78,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.12);
-  color: #a3a9b8;
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.14);
+  color: #46453f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,7 +88,7 @@
   opacity: 0;
   pointer-events: none;
   z-index: 2;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px -6px rgba(22, 22, 20, 0.2);
   transition:
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -136,17 +136,17 @@
 }
 
 .menu .action:hover {
-  background: #1a1e28;
-  border-color: #3b82f6;
-  color: #eef0f5;
+  background: #fafaf7;
+  border-color: #1f4e34;
+  color: #1f4e34;
 }
 
 .menu .action .tooltip {
   position: absolute;
   padding: 4px 8px;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.14);
-  color: #eef0f5;
+  background: #161614;
+  border: 1px solid rgba(22, 22, 20, 0.16);
+  color: #f8f7f3;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   line-height: 16px;
@@ -156,7 +156,7 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 20px -8px rgba(22, 22, 20, 0.35);
 }
 
 .menu .action-n .tooltip {

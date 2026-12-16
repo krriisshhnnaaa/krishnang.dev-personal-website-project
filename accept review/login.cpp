@@ -1,10 +1,67 @@
 #include "auth_utils.hpp"
 
+#include <drogon/drogon.h>
 #include <drogon/HttpController.h>
+#include <drogon/MultiPart.h>
 #include <drogon/orm/DbClient.h>
 
+#include <chrono>
+#include <filesystem>
+#include <fstream>
 #include <memory>
+#include <optional>
 #include <string>
+
+namespace fs = std::filesystem;
+
+namespace {
+
+fs::path backgroundsDir() {
+    fs::path dir = fs::path(drogon::app().getUploadPath()) / "backgrounds";
+    std::error_code ec;
+    fs::create_directories(dir, ec);
+    return dir;
+}
+
+void removeBackgroundFileIfPresent(const std::string &bgFilename) {
+    if (bgFilename.empty()) {
+        return;
+    }
+    const fs::path safeName = fs::path(bgFilename).filename();
+    if (safeName.empty()) {
+        return;
+    }
+    std::error_code ec;
+    fs::remove(backgroundsDir() / safeName, ec);
+}
+
+void sendPreferencesResponse(
+    const drogon::orm::DbClientPtr &db,
+    const std::shared_ptr<std::function<void(const drogon::HttpResponsePtr &)>> &cbPtr,
+    int64_t userId,
+    const std::string &message) {
+    db->execSqlAsync(
+        "SELECT page_style, apply_to_all, bg_filename, "
+        "       to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS updated_at "
+        "FROM user_preferences WHERE user_id = $1 LIMIT 1",
+        [cbPtr, message](const drogon::orm::Result &rows) {
+            Json::Value body(Json::objectValue);
+            body["ok"] = true;
+            body["message"] = message;
+            body["preferences"] = rows.empty()
+                ? auth_utils::defaultPreferencesJson()
+                : auth_utils::preferencesRowToJson(rows[0]);
+            (*cbPtr)(auth_utils::makeJsonResponse(drogon::k200OK, body));
+        },
+        [cbPtr](const drogon::orm::DrogonDbException &e) {
+            (*cbPtr)(auth_utils::makeJsonError(
+                drogon::k500InternalServerError,
+                std::string("Database error: ") + e.base().what()));
+        },
+        userId);
+}
+
+}  // namespace
 
 class LoginController : public drogon::HttpController<LoginController> {
   public:
@@ -16,6 +73,11 @@ class LoginController : public drogon::HttpController<LoginController> {
     ADD_METHOD_TO(LoginController::me, "/api/auth/me", drogon::Get);
     ADD_METHOD_TO(LoginController::me, "/api/me", drogon::Get);
     ADD_METHOD_TO(LoginController::updateProfile, "/api/auth/update", drogon::Post);
+    ADD_METHOD_TO(LoginController::updatePreferences, "/api/auth/preferences", drogon::Post);
+    ADD_METHOD_TO(LoginController::uploadBackground, "/api/auth/bg", drogon::Post);
+    ADD_METHOD_TO(LoginController::getBackground, "/api/auth/bg", drogon::Get);
+    ADD_METHOD_TO(LoginController::resetBackground, "/api/auth/bg", drogon::Delete);
+    ADD_METHOD_TO(LoginController::resetBackground, "/api/auth/bg/reset", drogon::Post);
     METHOD_LIST_END
 
     void login(
@@ -47,7 +109,7 @@ class LoginController : public drogon::HttpController<LoginController> {
         db->execSqlAsync(
             "SELECT id, username, display_name, email, password_hash, created_at, last_login_at "
             "FROM users "
-            "WHERE username_lower = ? OR (email_lower <> '' AND email_lower = ?) "
+            "WHERE username_lower = $1 OR (email_lower <> '' AND email_lower = $2) "
             "LIMIT 1",
             [db, cbPtr, session, password](const drogon::orm::Result &rows) {
                 if (rows.empty()) {
@@ -74,10 +136,10 @@ class LoginController : public drogon::HttpController<LoginController> {
                 auth_utils::setSessionUser(session, userId, username, displayName, email);
 
                 db->execSqlAsync(
-                    "UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?",
+                    "UPDATE users SET last_login_at = NOW() WHERE id = $1",
                     [db, cbPtr, userId](const drogon::orm::Result &) {
                         db->execSqlAsync(
-                            "SELECT id, username, display_name, email, created_at, last_login_at FROM users WHERE id = ?",
+                            auth_utils::kSelectUserWithPrefsSql,
                             [cbPtr](const drogon::orm::Result &updated) {
                                 Json::Value body;
                                 body["ok"] = true;
@@ -142,7 +204,7 @@ class LoginController : public drogon::HttpController<LoginController> {
         auto cbPtr = std::make_shared<std::function<void(const drogon::HttpResponsePtr &)>>(std::move(callback));
 
         db->execSqlAsync(
-            "SELECT id, username, display_name, email, created_at, last_login_at FROM users WHERE id = ? LIMIT 1",
+            auth_utils::kSelectUserWithPrefsSql,
             [cbPtr, session](const drogon::orm::Result &rows) {
                 if (rows.empty()) {
                     session->clear();
@@ -219,7 +281,7 @@ class LoginController : public drogon::HttpController<LoginController> {
         auto cbPtr = std::make_shared<std::function<void(const drogon::HttpResponsePtr &)>>(std::move(callback));
 
         db->execSqlAsync(
-            "SELECT id, username, display_name, email, password_hash FROM users WHERE id = ? LIMIT 1",
+            "SELECT id, username, display_name, email, password_hash FROM users WHERE id = $1 LIMIT 1",
             [db, cbPtr, session, userId, displayNameInput, email, currentPassword, newPassword, changingPassword](
                 const drogon::orm::Result &rows) {
                 if (rows.empty()) {
@@ -251,7 +313,7 @@ class LoginController : public drogon::HttpController<LoginController> {
                 }
 
                 db->execSqlAsync(
-                    "SELECT id FROM users WHERE id <> ? AND email_lower <> '' AND email_lower = ? LIMIT 1",
+                    "SELECT id FROM users WHERE id <> $1 AND email_lower <> '' AND email_lower = $2 LIMIT 1",
                     [db, cbPtr, session, userId, username, finalDisplayName, email, finalPasswordHash](
                         const drogon::orm::Result &dup) {
                         if (!dup.empty()) {
@@ -262,13 +324,13 @@ class LoginController : public drogon::HttpController<LoginController> {
                         }
 
                         db->execSqlAsync(
-                            "UPDATE users SET display_name = ?, email = ?, email_lower = ?, password_hash = ? WHERE id = ?",
+                            "UPDATE users SET display_name = $1, email = $2, email_lower = $3, password_hash = $4 WHERE id = $5",
                             [db, cbPtr, session, userId, username, finalDisplayName, email](
                                 const drogon::orm::Result &) {
                                 auth_utils::setSessionUser(session, userId, username, finalDisplayName, email);
 
                                 db->execSqlAsync(
-                                    "SELECT id, username, display_name, email, created_at, last_login_at FROM users WHERE id = ? LIMIT 1",
+                                    auth_utils::kSelectUserWithPrefsSql,
                                     [cbPtr](const drogon::orm::Result &updated) {
                                         Json::Value body;
                                         body["ok"] = true;
@@ -303,6 +365,256 @@ class LoginController : public drogon::HttpController<LoginController> {
                     },
                     userId,
                     email);
+            },
+            [cbPtr](const drogon::orm::DrogonDbException &e) {
+                (*cbPtr)(auth_utils::makeJsonError(
+                    drogon::k500InternalServerError,
+                    std::string("Database error: ") + e.base().what()));
+            },
+            userId);
+    }
+
+    void updatePreferences(
+        const drogon::HttpRequestPtr &req,
+        std::function<void(const drogon::HttpResponsePtr &)> &&callback) const {
+        auto userIdOpt = auth_utils::requireAuthenticatedUserId(req, callback);
+        if (!userIdOpt.has_value()) {
+            return;
+        }
+
+        const Json::Value payload = auth_utils::extractRequestPayload(req);
+        const std::string pageStyle = auth_utils::toLower(
+            auth_utils::trim(payload.get("page_style", "none").asString()));
+        const bool applyToAll = payload.get("apply_to_all", false).asBool();
+
+        if (!auth_utils::isValidPageStyle(pageStyle)) {
+            callback(auth_utils::makeJsonError(
+                drogon::k400BadRequest,
+                "Invalid page style. Allowed: none, snowdust, sakura-rain"));
+            return;
+        }
+
+        const int64_t userId = *userIdOpt;
+        auto db = drogon::app().getDbClient("default");
+        auto cbPtr = std::make_shared<std::function<void(const drogon::HttpResponsePtr &)>>(std::move(callback));
+
+        db->execSqlAsync(
+            "INSERT INTO user_preferences (user_id, page_style, apply_to_all, updated_at) "
+            "VALUES ($1, $2, $3, NOW()) "
+            "ON CONFLICT (user_id) DO UPDATE SET "
+            "  page_style = EXCLUDED.page_style, "
+            "  apply_to_all = EXCLUDED.apply_to_all, "
+            "  updated_at = NOW()",
+            [db, cbPtr, userId](const drogon::orm::Result &) {
+                sendPreferencesResponse(db, cbPtr, userId, "Preferences saved");
+            },
+            [cbPtr](const drogon::orm::DrogonDbException &e) {
+                (*cbPtr)(auth_utils::makeJsonError(
+                    drogon::k500InternalServerError,
+                    std::string("Failed to save preferences: ") + e.base().what()));
+            },
+            userId,
+            pageStyle,
+            applyToAll);
+    }
+
+    void uploadBackground(
+        const drogon::HttpRequestPtr &req,
+        std::function<void(const drogon::HttpResponsePtr &)> &&callback) const {
+        auto userIdOpt = auth_utils::requireAuthenticatedUserId(req, callback);
+        if (!userIdOpt.has_value()) {
+            return;
+        }
+
+        drogon::MultiPartParser parser;
+        if (parser.parse(req) != 0 || parser.getFiles().empty()) {
+            callback(auth_utils::makeJsonError(
+                drogon::k400BadRequest,
+                "Please upload a .jpg, .png, or .gif image file"));
+            return;
+        }
+
+        const drogon::HttpFile *selectedFile = &parser.getFiles().front();
+        for (const auto &f : parser.getFiles()) {
+            if (f.getItemName() == "bg") {
+                selectedFile = &f;
+                break;
+            }
+        }
+
+        const size_t fileLen = selectedFile->fileLength();
+        if (fileLen == 0) {
+            callback(auth_utils::makeJsonError(drogon::k400BadRequest, "Uploaded image is empty"));
+            return;
+        }
+        if (fileLen > auth_utils::kMaxBgImageBytes) {
+            callback(auth_utils::makeJsonError(
+                drogon::k400BadRequest,
+                "Background image must be 10 MB or smaller"));
+            return;
+        }
+
+        const auto fmtOpt = auth_utils::detectImageFormat(selectedFile->fileData(), fileLen);
+        if (!fmtOpt.has_value()) {
+            callback(auth_utils::makeJsonError(
+                drogon::k400BadRequest,
+                "Unsupported image format. Allowed: .jpg, .png, .gif"));
+            return;
+        }
+
+        const int64_t userId = *userIdOpt;
+        const auto stamp = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::system_clock::now().time_since_epoch()).count();
+        const std::string newFilename =
+            "user_" + std::to_string(userId) + "_" + std::to_string(stamp) + fmtOpt->ext;
+        const fs::path targetPath = backgroundsDir() / newFilename;
+
+        {
+            std::ofstream out(targetPath, std::ios::binary | std::ios::trunc);
+            if (!out) {
+                callback(auth_utils::makeJsonError(
+                    drogon::k500InternalServerError,
+                    "Failed to store uploaded background"));
+                return;
+            }
+            out.write(selectedFile->fileData(), static_cast<std::streamsize>(fileLen));
+            if (!out) {
+                callback(auth_utils::makeJsonError(
+                    drogon::k500InternalServerError,
+                    "Failed while writing background file"));
+                return;
+            }
+        }
+
+        const std::string newMime = fmtOpt->mime;
+        auto db = drogon::app().getDbClient("default");
+        auto cbPtr = std::make_shared<std::function<void(const drogon::HttpResponsePtr &)>>(std::move(callback));
+
+        db->execSqlAsync(
+            "SELECT bg_filename FROM user_preferences WHERE user_id = $1 LIMIT 1",
+            [db, cbPtr, userId, newFilename, newMime](const drogon::orm::Result &existing) {
+                const std::string oldFilename = existing.empty() || existing[0]["bg_filename"].isNull()
+                    ? ""
+                    : existing[0]["bg_filename"].as<std::string>();
+
+                db->execSqlAsync(
+                    "INSERT INTO user_preferences (user_id, bg_filename, bg_mime, updated_at) "
+                    "VALUES ($1, $2, $3, NOW()) "
+                    "ON CONFLICT (user_id) DO UPDATE SET "
+                    "  bg_filename = EXCLUDED.bg_filename, "
+                    "  bg_mime = EXCLUDED.bg_mime, "
+                    "  updated_at = NOW()",
+                    [db, cbPtr, userId, oldFilename, newFilename](const drogon::orm::Result &) {
+                        if (!oldFilename.empty() && oldFilename != newFilename) {
+                            removeBackgroundFileIfPresent(oldFilename);
+                        }
+                        sendPreferencesResponse(db, cbPtr, userId, "Background updated");
+                    },
+                    [cbPtr, newFilename](const drogon::orm::DrogonDbException &e) {
+                        removeBackgroundFileIfPresent(newFilename);
+                        (*cbPtr)(auth_utils::makeJsonError(
+                            drogon::k500InternalServerError,
+                            std::string("Failed to save background metadata: ") + e.base().what()));
+                    },
+                    userId,
+                    newFilename,
+                    newMime);
+            },
+            [cbPtr, newFilename](const drogon::orm::DrogonDbException &e) {
+                removeBackgroundFileIfPresent(newFilename);
+                (*cbPtr)(auth_utils::makeJsonError(
+                    drogon::k500InternalServerError,
+                    std::string("Database error: ") + e.base().what()));
+            },
+            userId);
+    }
+
+    void getBackground(
+        const drogon::HttpRequestPtr &req,
+        std::function<void(const drogon::HttpResponsePtr &)> &&callback) const {
+        auto userIdOpt = auth_utils::requireAuthenticatedUserId(req, callback);
+        if (!userIdOpt.has_value()) {
+            return;
+        }
+
+        const int64_t userId = *userIdOpt;
+        auto db = drogon::app().getDbClient("default");
+        auto cbPtr = std::make_shared<std::function<void(const drogon::HttpResponsePtr &)>>(std::move(callback));
+
+        db->execSqlAsync(
+            "SELECT bg_filename, bg_mime FROM user_preferences WHERE user_id = $1 LIMIT 1",
+            [cbPtr, req](const drogon::orm::Result &rows) {
+                if (rows.empty() || rows[0]["bg_filename"].isNull()) {
+                    (*cbPtr)(auth_utils::makeJsonError(drogon::k404NotFound, "No custom background set"));
+                    return;
+                }
+                const std::string filename = rows[0]["bg_filename"].as<std::string>();
+                const std::string mime = rows[0]["bg_mime"].isNull() ? "" : rows[0]["bg_mime"].as<std::string>();
+                if (filename.empty()) {
+                    (*cbPtr)(auth_utils::makeJsonError(drogon::k404NotFound, "No custom background set"));
+                    return;
+                }
+
+                const fs::path fullPath = backgroundsDir() / fs::path(filename).filename();
+                std::error_code ec;
+                if (!fs::exists(fullPath, ec) || !fs::is_regular_file(fullPath, ec)) {
+                    (*cbPtr)(auth_utils::makeJsonError(drogon::k404NotFound, "Background file not found"));
+                    return;
+                }
+
+                auto resp = drogon::HttpResponse::newFileResponse(
+                    fullPath.string(),
+                    "",
+                    drogon::CT_NONE,
+                    mime,
+                    req);
+                resp->addHeader("Cache-Control", "no-store");
+                (*cbPtr)(resp);
+            },
+            [cbPtr](const drogon::orm::DrogonDbException &e) {
+                (*cbPtr)(auth_utils::makeJsonError(
+                    drogon::k500InternalServerError,
+                    std::string("Database error: ") + e.base().what()));
+            },
+            userId);
+    }
+
+    void resetBackground(
+        const drogon::HttpRequestPtr &req,
+        std::function<void(const drogon::HttpResponsePtr &)> &&callback) const {
+        auto userIdOpt = auth_utils::requireAuthenticatedUserId(req, callback);
+        if (!userIdOpt.has_value()) {
+            return;
+        }
+
+        const int64_t userId = *userIdOpt;
+        auto db = drogon::app().getDbClient("default");
+        auto cbPtr = std::make_shared<std::function<void(const drogon::HttpResponsePtr &)>>(std::move(callback));
+
+        db->execSqlAsync(
+            "SELECT bg_filename FROM user_preferences WHERE user_id = $1 LIMIT 1",
+            [db, cbPtr, userId](const drogon::orm::Result &rows) {
+                const std::string oldFilename = rows.empty() || rows[0]["bg_filename"].isNull()
+                    ? ""
+                    : rows[0]["bg_filename"].as<std::string>();
+
+                db->execSqlAsync(
+                    "INSERT INTO user_preferences (user_id, bg_filename, bg_mime, updated_at) "
+                    "VALUES ($1, '', '', NOW()) "
+                    "ON CONFLICT (user_id) DO UPDATE SET "
+                    "  bg_filename = '', "
+                    "  bg_mime = '', "
+                    "  updated_at = NOW()",
+                    [db, cbPtr, userId, oldFilename](const drogon::orm::Result &) {
+                        removeBackgroundFileIfPresent(oldFilename);
+                        sendPreferencesResponse(db, cbPtr, userId, "Background reset to default");
+                    },
+                    [cbPtr](const drogon::orm::DrogonDbException &e) {
+                        (*cbPtr)(auth_utils::makeJsonError(
+                            drogon::k500InternalServerError,
+                            std::string("Failed to reset background: ") + e.base().what()));
+                    },
+                    userId);
             },
             [cbPtr](const drogon::orm::DrogonDbException &e) {
                 (*cbPtr)(auth_utils::makeJsonError(

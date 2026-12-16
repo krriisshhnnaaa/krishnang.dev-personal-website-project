@@ -10,9 +10,9 @@
   min-width: 196px;
   padding: 0.625rem 1rem;
   border-radius: 0.5rem;
-  background-color: #eef0f5;
-  color: #07080d;
-  border: 1px solid rgba(238, 240, 245, 0.14);
+  background-color: #161614;
+  color: #f8f7f3;
+  border: 1px solid rgba(22, 22, 20, 0.18);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
@@ -22,13 +22,14 @@
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
+  box-shadow: 0 6px 16px -8px rgba(22, 22, 20, 0.28);
   transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hold-rect-btn:hover {
-  background-color: #ffffff;
+  background-color: #2c2c28;
 }
 
 .hold-rect-btn:active {
@@ -41,25 +42,25 @@
   left: 0;
   bottom: 0;
   width: 0%;
-  background-color: #3b82f6;
+  background-color: rgba(31, 78, 52, 0.18);
   pointer-events: none;
   z-index: 1;
 }
 
 .hold-rect-btn.holding {
-  background-color: #1a1e28;
-  color: #eef0f5;
-  border-color: rgba(59, 130, 246, 0.55);
+  background-color: #fafaf7;
+  color: #161614;
+  border-color: rgba(31, 78, 52, 0.55);
 }
 
 .hold-rect-btn.done {
-  background-color: #1a1e28;
-  color: #eef0f5;
-  border-color: rgba(76, 195, 138, 0.65);
+  background-color: #f3faf6;
+  color: #1f4e34;
+  border-color: rgba(36, 138, 87, 0.6);
 }
 
 .hold-rect-btn.done .hold-rect-fill {
-  background-color: #4cc38a;
+  background-color: rgba(36, 138, 87, 0.2);
 }
 
 .hold-rect-content {
@@ -72,9 +73,14 @@
   pointer-events: none;
 }
 
-.hold-rect-btn.holding .hold-rect-content,
+.hold-rect-btn.holding .hold-rect-content {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  color: #161614;
+}
+
 .hold-rect-btn.done .hold-rect-content {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8125rem;
-  color: #ffffff;
+  color: #1f4e34;
 }

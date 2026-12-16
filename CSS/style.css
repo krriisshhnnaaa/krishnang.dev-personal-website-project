@@ -1,25 +1,25 @@
 /* ==========================================================================
    krishnang.dev — Core Style System & Dynamic Component Stylesheet
-   Modern Cyberpunk & Glassmorphism Theme (Tailwind CSS Companion)
+   Warm Paper Studio Theme (Tailwind CSS Companion)
    ========================================================================== */
 
 @import url('./logo-animation.css');
 
 :root {
-  /* Dynamic Design Tokens - Unslop Ink Ramp */
-  --color-bg: #0b0d14;
-  --color-bg-secondary: #07080d;
-  --color-surface: #11141c;
-  --color-surface-hover: #1a1e28;
-  --color-text: #eef0f5;
-  --color-text-secondary: #a3a9b8;
-  --color-text-muted: #7a8296;
-  --color-border: rgba(238, 240, 245, 0.08);
-  --color-border-strong: rgba(238, 240, 245, 0.16);
-  --color-accent: #3b82f6;
-  --color-accent-secondary: #2563eb;
-  --color-success: #4cc38a;
-  --color-error: #e5484d;
+  /* Dynamic Design Tokens - Warm Paper Studio */
+  --color-bg: #f5f3ed;
+  --color-bg-secondary: #e9e6de;
+  --color-surface: #ffffff;
+  --color-surface-hover: #fafaf7;
+  --color-text: #161614;
+  --color-text-secondary: #46453f;
+  --color-text-muted: #6f6e67;
+  --color-border: rgba(22, 22, 20, 0.10);
+  --color-border-strong: rgba(22, 22, 20, 0.20);
+  --color-accent: #1f4e34;
+  --color-accent-secondary: #183e29;
+  --color-success: #248a57;
+  --color-error: #b9382c;
 
   /* Spacing and Layout */
   --content-width: 1152px;
@@ -30,13 +30,14 @@
 }
 
 html {
-  background-color: #0b0d14;
-  color: #eef0f5;
+  background-color: #f5f3ed;
+  color: #161614;
 }
 
 body {
-  background-color: #0b0d14;
-  color: #eef0f5;
+  background: radial-gradient(circle at 50% 25%, #f8f7f3, #f3f1ec 65%, #e9e6de);
+  background-color: #f5f3ed;
+  color: #161614;
 }
 
 #main-content {
@@ -55,8 +56,8 @@ body {
   pointer-events: none;
   z-index: 0;
   display: block;
-  opacity: 0.9;
-  mix-blend-mode: screen;
+  opacity: 0.7;
+  mix-blend-mode: normal;
 }
 
 /* ==========================================================================
@@ -64,18 +65,18 @@ body {
    ========================================================================== */
 .terminal-card {
   position: relative;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.12);
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 18px 42px -18px rgba(22, 22, 20, 0.16);
   overflow: hidden;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .terminal-card:hover,
 .terminal-card:focus-within {
-  border-color: rgba(238, 240, 245, 0.18);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  border-color: rgba(22, 22, 20, 0.22);
+  box-shadow: 0 22px 48px -18px rgba(22, 22, 20, 0.22);
 }
 
 .terminal-header {
@@ -83,8 +84,8 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
-  background: #0d0f17;
-  border-bottom: 1px solid rgba(238, 240, 245, 0.08);
+  background: #f3f1ec;
+  border-bottom: 1px solid rgba(22, 22, 20, 0.10);
 }
 
 .terminal-header::before {
@@ -92,14 +93,14 @@ body {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
-  background: #e5484d;
-  box-shadow: 1rem 0 0 #f5a623, 2rem 0 0 #4cc38a;
+  background: #c84b3e;
+  box-shadow: 1rem 0 0 #d48f2a, 2rem 0 0 #2e8b57;
 }
 
 .terminal-title {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 0.75rem;
-  color: #7a8296;
+  color: #6f6e67;
   margin-left: auto;
   letter-spacing: 0.02em;
 }
@@ -109,6 +110,7 @@ body {
   min-height: 320px;
   max-height: 400px;
   overflow-y: auto;
+  background: #fafaf7;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 0.8125rem;
   line-height: 1.55;
@@ -130,14 +132,42 @@ body {
 }
 
 .terminal-prompt-text {
-  color: #3b82f6;
-  font-weight: 500;
+  color: #1f4e34;
+  font-weight: 600;
   user-select: none;
 }
 
 .terminal-command-text {
-  color: #eef0f5;
+  color: #161614;
   font-weight: 400;
+}
+
+.terminal-command-text:not(:empty),
+.terminal-cmd-pill {
+  display: inline-block;
+  background-color: #161614;
+  color: #facc15;
+  border-radius: 6px;
+  padding: 0.08rem 0.45rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.terminal-animation-stage {
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #f3f1ec;
+  border: 1px solid rgba(22, 22, 20, 0.10);
+}
+
+.terminal-animation-frame {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: #161614;
+  white-space: pre;
 }
 
 .terminal-input-line {
@@ -146,7 +176,7 @@ body {
   gap: 0.6rem;
   margin-top: auto;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(166, 189, 223, 0.06);
+  border-top: 1px solid rgba(22, 22, 20, 0.10);
 }
 
 .terminal-input {
@@ -156,27 +186,36 @@ body {
   outline: none;
   font-family: inherit;
   font-size: inherit;
-  color: #f6f9fe;
-  caret-color: #5c9df5;
+  color: #161614;
+  caret-color: #1f4e34;
+}
+
+.terminal-input::placeholder {
+  color: #8c8a82;
 }
 
 .terminal-output-block {
   margin: 0.3rem 0 0.6rem;
-  padding-left: 0.5rem;
-  border-left: 2px solid rgba(92, 157, 245, 0.35);
+  padding-left: 0.6rem;
+  border-left: 2px solid rgba(31, 78, 52, 0.35);
 }
 
 .terminal-output-line {
-  color: #a6bddf;
+  color: #46453f;
   font-size: 0.825rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: pre-wrap;
 }
 
-.terminal-text--accent { color: #5c9df5; }
-.terminal-text--success { color: #48bb78; }
-.terminal-text--warning { color: #e89a6c; }
-.terminal-text--error { color: #e0535e; }
-.terminal-text--dim { color: #6b87b0; }
-.terminal-text--bold { font-weight: 700; color: #ffffff; }
+.terminal-text--accent { color: #1f4e34; }
+.terminal-text--success { color: #248a57; }
+.terminal-text--warning { color: #b86e18; }
+.terminal-text--error { color: #b9382c; }
+.terminal-text--dim { color: #6f6e67; }
+.terminal-text--bold { font-weight: 700; color: #161614; }
 
 /* ==========================================================================
    Activity Center Styles (Compatible with activity-github & activity-blog)
@@ -190,16 +229,16 @@ body {
 .activity-card {
   padding: 16px;
   border-radius: 12px;
-  background: #1a1e28;
-  border: 1px solid rgba(238, 240, 245, 0.08);
+  background: #fafaf7;
+  border: 1px solid rgba(22, 22, 20, 0.10);
   transition:
     background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .activity-card:hover {
-  background: #222736;
-  border-color: rgba(238, 240, 245, 0.16);
+  background: #f1efe8;
+  border-color: rgba(22, 22, 20, 0.20);
 }
 
 .activity-card-header {
@@ -213,12 +252,12 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3b82f6;
+  background: #1f4e34;
   flex-shrink: 0;
 }
 
 .activity-dot--blog {
-  background: #a3a9b8;
+  background: #9a6b3b;
 }
 
 .activity-commit-link,
@@ -226,19 +265,19 @@ body {
   font-weight: 500;
   font-size: 14px;
   line-height: 20px;
-  color: #eef0f5;
+  color: #161614;
   transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
   text-decoration: none;
 }
 
 .activity-commit-link:hover,
 .activity-post-link:hover {
-  color: #3b82f6;
+  color: #1f4e34;
 }
 
 .activity-post-description {
   font-size: 13px;
-  color: #a3a9b8;
+  color: #46453f;
   margin: 4px 0 8px;
   line-height: 20px;
 }
@@ -250,16 +289,16 @@ body {
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   line-height: 16px;
-  color: #7a8296;
+  color: #6f6e67;
   font-variant-numeric: tabular-nums;
 }
 
 .activity-repo-link {
-  color: #eef0f5;
+  color: #161614;
   padding: 2px 8px;
   border-radius: 4px;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.10);
   text-decoration: none;
   transition:
     background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -267,12 +306,12 @@ body {
 }
 
 .activity-repo-link:hover {
-  background: #222736;
-  border-color: rgba(238, 240, 245, 0.16);
+  background: #ebe8e0;
+  border-color: rgba(22, 22, 20, 0.20);
 }
 
 .activity-time {
-  color: #7a8296;
+  color: #6f6e67;
 }
 
 .activity-state {
@@ -282,7 +321,7 @@ body {
   justify-content: center;
   gap: 12px;
   padding: 40px 16px;
-  color: #7a8296;
+  color: #6f6e67;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
 }
@@ -290,8 +329,8 @@ body {
 .activity-spinner {
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(238, 240, 245, 0.12);
-  border-top-color: #3b82f6;
+  border: 2px solid rgba(22, 22, 20, 0.12);
+  border-top-color: #1f4e34;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -304,9 +343,9 @@ body {
   padding: 6px 12px;
   font-size: 12px;
   font-family: 'JetBrains Mono', monospace;
-  background: #1a1e28;
-  border: 1px solid rgba(238, 240, 245, 0.14);
-  color: #eef0f5;
+  background: #fafaf7;
+  border: 1px solid rgba(22, 22, 20, 0.14);
+  color: #161614;
   border-radius: 6px;
   cursor: pointer;
   transition:
@@ -315,8 +354,8 @@ body {
 }
 
 .activity-retry-btn:hover {
-  background: #222736;
-  border-color: #3b82f6;
+  background: #ebe8e0;
+  border-color: #1f4e34;
 }
 
 /* ==========================================================================
@@ -354,8 +393,8 @@ body {
   scroll-snap-align: start;
   border-radius: 16px;
   overflow: hidden;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.10);
   transition:
     background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -363,8 +402,8 @@ body {
 
 .blog-card:hover,
 .blog-card.active {
-  background: #1a1e28;
-  border-color: rgba(238, 240, 245, 0.16);
+  background: #fafaf7;
+  border-color: rgba(22, 22, 20, 0.20);
 }
 
 .blog-card-link {
@@ -375,7 +414,7 @@ body {
 
 .blog-card-cover-wrap {
   height: 140px;
-  background: #1a1e28;
+  background: #f0ede6;
   position: relative;
   overflow: hidden;
 }
@@ -384,7 +423,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, #11141c 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.85) 0%, transparent 60%);
 }
 
 .blog-card-cover {
@@ -403,18 +442,18 @@ body {
 .blog-card-title {
   font-size: 18px;
   font-weight: 500;
-  color: #eef0f5;
+  color: #161614;
   line-height: 1.35;
   transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .blog-card:hover .blog-card-title {
-  color: #ffffff;
+  color: #1f4e34;
 }
 
 .blog-card-description {
   margin-top: 8px;
-  color: #a3a9b8;
+  color: #46453f;
   font-size: 14px;
   line-height: 1.55;
 }
@@ -427,12 +466,12 @@ body {
   justify-content: space-between;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
-  color: #3b82f6;
+  color: #1f4e34;
   font-variant-numeric: tabular-nums;
 }
 
 .blog-card-date {
-  color: #7a8296;
+  color: #6f6e67;
 }
 
 .blog-nav {
@@ -442,9 +481,9 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.1);
-  color: #eef0f5;
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 20, 0.12);
+  color: #161614;
   font-size: 16px;
   cursor: pointer;
   transition:
@@ -455,9 +494,9 @@ body {
 }
 
 .blog-nav:hover:not(:disabled) {
-  background: #1a1e28;
-  color: #ffffff;
-  border-color: #3b82f6;
+  background: #fafaf7;
+  color: #1f4e34;
+  border-color: #1f4e34;
 }
 
 .blog-nav:disabled {
@@ -484,7 +523,7 @@ body {
 }
 
 .book:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #1f4e34;
   outline-offset: 8px;
 }
 
@@ -497,9 +536,9 @@ body {
 
 .book-cover {
   z-index: 6;
-  background: #11141c;
-  border: 1px solid rgba(238, 240, 245, 0.12);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  background: #f0ede4;
+  border: 1px solid rgba(22, 22, 20, 0.14);
+  box-shadow: 0 18px 40px -18px rgba(22, 22, 20, 0.24);
   transform-origin: left center;
   transition:
     transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -520,8 +559,8 @@ body {
   top: 0;
   bottom: 0;
   width: 20px;
-  background: #1a1e28;
-  border-right: 1px solid rgba(238, 240, 245, 0.08);
+  background: #1f4e34;
+  border-right: 1px solid rgba(22, 22, 20, 0.12);
 }
 
 .book-cover::after {
@@ -530,7 +569,7 @@ body {
   font-size: clamp(28px, 4.5vw, 44px);
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #eef0f5;
+  color: #161614;
 }
 
 .book-pages {
@@ -543,11 +582,11 @@ body {
   display: grid;
   place-items: center;
   padding: 40px;
-  background: #1a1e28;
-  color: #eef0f5;
-  border: 1px solid rgba(238, 240, 245, 0.08);
+  background: #ffffff;
+  color: #161614;
+  border: 1px solid rgba(22, 22, 20, 0.12);
   border-radius: 6px 14px 14px 6px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 28px -16px rgba(22, 22, 20, 0.2);
   transform-origin: left center;
   transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
   backface-visibility: hidden;
@@ -563,12 +602,12 @@ body {
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #eef0f5;
+  color: #161614;
 }
 
 .book-page p {
   margin-top: 12px;
-  color: #a3a9b8;
+  color: #46453f;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -600,10 +639,10 @@ body {
 
 .book-control {
   padding: 8px 16px;
-  border: 1px solid rgba(238, 240, 245, 0.12);
+  border: 1px solid rgba(22, 22, 20, 0.14);
   border-radius: 8px;
-  background: #1a1e28;
-  color: #eef0f5;
+  background: #ffffff;
+  color: #161614;
   font: 500 13px 'JetBrains Mono', monospace;
   cursor: pointer;
   transition:
@@ -612,9 +651,9 @@ body {
 }
 
 .book-control:hover:not(:disabled) {
-  background: #222736;
-  border-color: #3b82f6;
-  color: #ffffff;
+  background: #fafaf7;
+  border-color: #1f4e34;
+  color: #1f4e34;
 }
 
 .book-control:disabled {
@@ -623,7 +662,7 @@ body {
 }
 
 .book-status {
-  color: #7a8296;
+  color: #6f6e67;
   font: 12px 'JetBrains Mono', monospace;
   font-variant-numeric: tabular-nums;
 }
@@ -657,8 +696,8 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2px solid #5c9df5;
-  box-shadow: 0 0 20px #5c9df5, inset 0 0 15px #eaccb6;
+  border: 2px solid #1f4e34;
+  box-shadow: 0 0 18px rgba(31, 78, 52, 0.35), inset 0 0 12px rgba(184, 110, 24, 0.25);
   opacity: 1;
   transform: scale(0.6);
   animation: shockwaveExpand 0.55s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
@@ -669,11 +708,11 @@ body {
   0% {
     opacity: 1;
     transform: scale(0.6);
-    border-color: #5c9df5;
+    border-color: #1f4e34;
   }
   50% {
     opacity: 0.85;
-    border-color: #eaccb6;
+    border-color: #b86e18;
   }
   100% {
     opacity: 0;
@@ -687,8 +726,8 @@ body {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #eaccb6;
-  box-shadow: 0 0 10px #eaccb6;
+  background: #b86e18;
+  box-shadow: 0 0 8px rgba(184, 110, 24, 0.5);
   pointer-events: none;
   animation: sparkFly 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
 }
@@ -725,7 +764,8 @@ body {
     min-height: 100dvh;
     width: 100%;
     padding: 16px;
-    background-color: #0b0d14;
+    background: radial-gradient(circle at 50% 40%, #f8f7f3, #f3f1ec 65%, #e9e6de);
+    background-color: #f5f3ed;
   }
 
   .mobile-work-image {
